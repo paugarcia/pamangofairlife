@@ -1,0 +1,89 @@
+# AGENTS.md · Pamango Fair Life
+
+Guía para cualquier agente (o persona) que trabaje en esta web. Léela entera antes de cambiar nada.
+
+## Qué es
+
+La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que trabaja en Gambia desde 2020 (agua, salud y el Pamango Early Learning Center). La portada tiene un objetivo: que quien llega entienda qué hace la ONG y **done o colabore**. Cada cambio se juzga por si ayuda a eso.
+
+- Idioma de la web y de los commits: **español**.
+- El registro de decisiones vive en [PROYECTO.md](PROYECTO.md). Añade una entrada fechada por cada cambio relevante: qué se pidió, qué se hizo, qué se verificó y qué queda pendiente.
+
+## Reglas que no se negocian
+
+1. **No inventes datos.** Ni cifras, ni fechas, ni nombres, ni importes, ni datos registrales. Lo que falte se marca en la página con `<mark class="pendiente">Pendiente: …</mark>` (franjas amarillas) y se anota en PROYECTO.md. Las fuentes válidas son la ONG, sus posts de Instagram y lo que el usuario confirme.
+2. **Fotos de menores y pacientes:** el permiso de la ONG para publicarlas está pendiente. No añadas fotos nuevas de personas sin confirmación.
+3. **Nada de credenciales en el repositorio** (FTP, tokens de Meta, SMTP). Van en archivos de configuración del servidor, nunca en el código ni en el chat.
+4. **Privacidad:** Google Tag Manager funciona con Consent Mode v2 y todo denegado por defecto. No añadas scripts de terceros (widgets, embeds, píxeles) sin actualizar la política de privacidad y pasar por el aviso de cookies.
+5. **No hagas commit ni subas al servidor sin que el usuario lo pida.**
+
+## Estructura
+
+| Ruta | Qué es |
+| --- | --- |
+| `index.html` | La portada: única página de contenido. Incluye los modales (donar, desgravar, voluntariado, legal). |
+| `politica.html`, `aviso-legal.html` | Textos legales originales de 2021, dentro de `#texto-legal`. Se abren en modal desde la portada; sin JS funcionan como página. |
+| `assets/css/site.css` | Todo el CSS. Tokens al principio. |
+| `assets/js/site.js` | Todo el JS, sin dependencias: modales apilados, menú móvil, calculadora, copiar IBAN, legales en modal, cookies y formulario. |
+| `voluntariado.php` | Envío del formulario con `mail()`. **No funciona en el hosting actual** (ver «Hosting»). |
+| `images/2026/` | Fotos de la expedición de 2026. Las versiones `-520`, `-800`, `-280` y `-cuadrada` son derivadas para `srcset` y para la tira del pie. |
+| `images/logo-240.png`, `logo-440.png` | Logo (cabecera/pie y «Quiénes somos»). |
+| `scripts/empaquetar-new.js` | Genera `dist/new/` para subir la versión de prueba. |
+| `dist/` | Salida generada. No se versiona. |
+| `.claude/launch.json` | Servidores locales: `web` (puerto 8080) y `paquete-new` (8081, sirve `dist/`). |
+
+**Restos de la web de 2021, que ya no se usan:** `assets/css/main.css`, `fontawesome-all.min.css`, `assets/js/` (todo salvo `site.js`), `assets/sass/`, `assets/webfonts/`, `assets/font/`, `images/fulls`, `images/thumbs`, `images/gambia`, `bg*.jpg`, `avatar.jpg`, `.htacces`, `README.txt` y `LICENSE.txt` (plantilla Strata). No los enlaces. Para borrarlos, pide confirmación.
+
+## Diseño
+
+La identidad sale de las fotos del Early Learning Center. Respétala; no la cambies por un estilo genérico.
+
+- **Colores** (tokens en `:root`): `--pizarra #12302C` (texto y fondos oscuros), `--pizarra-2 #1C443E` (pie), `--uniforme #E8701A` (acción principal), `--uniforme-oscuro #B4520B` (texto naranja sobre claro, AA), `--pupitre #2FBF9E`, `--pupitre-claro #E3F6F0`, `--mango #F5B428`, `--escudo #C2381F`, `--gris #4A5E5A`. Fondo cálido de «Quiénes somos»: `#FFF6E2`.
+- **Tipografía:** Zilla Slab para titulares y frases destacadas, Atkinson Hyperlegible para el texto. Escala 1,25 sobre 18 px (`--t-sm` … `--t-xxl`). Sin mayúsculas sostenidas en etiquetas.
+- **Elemento memorable:** el *diario de obra* numerado (5 pasos de la construcción). La numeración solo se usa aquí, porque es una secuencia real.
+- **Orillas:** los bloques de color se unen con un borde ondulado irregular, como el río Gambia (máscara SVG en `::before`/`::after`; tres trazos distintos).
+- **Movimiento:** solo como respuesta a acciones (abrir modales, menú). Respeta `prefers-reduced-motion`.
+- **Textos:** voz cercana, verbos claros y botones que dicen lo que hacen («Haz un donativo», «Copiar IBAN»). Frases en minúscula salvo la inicial.
+
+## Mínimos de calidad (comprueba siempre)
+
+- Móvil 375 px, tablet 1024 px y escritorio 1366 px, **sin scroll horizontal**.
+- En móvil, «Haz un donativo» visible sin hacer scroll, incluso con el aviso de cookies.
+- Zonas táctiles de al menos 44 px. Foco visible con teclado. Contraste AA.
+- Modales: Escape y el clic fuera cierran **solo el de arriba** (pila en `site.js`).
+- Las imágenes llevan `width`/`height`, `alt` descriptivo y `loading="lazy"` salvo en la portada. Para fotos grandes en tamaño pequeño, crea una versión reducida y usa `srcset`.
+- Consola sin errores.
+
+## Trabajar en local
+
+```powershell
+C:/laragon/bin/php/7.4.11/php.exe -S 127.0.0.1:8080 -t .
+```
+
+O desde la app, con la configuración `web` de `.claude/launch.json`. Abre `http://localhost:8080/`. Para ver el aviso de cookies como un visitante nuevo, borra `localStorage['pfl-cookies']`. Tras cambiar CSS o JS, recarga sin caché.
+
+Las imágenes se optimizan con PowerShell y `System.Drawing` (máx. 1400 px, JPEG calidad 72-74). Usa `[double]` en las escalas para evitar tamaños 0×0.
+
+## Publicar la versión de prueba (/new)
+
+```powershell
+node scripts/empaquetar-new.js
+```
+
+Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de subir, pruébalo con el servidor `paquete-new` en `http://localhost:8081/new/`. La subida a Nominalia (FTP o gestor de archivos) **la hace el usuario**, con sus credenciales. Al publicar la versión definitiva, hay que borrar `/new` del servidor.
+
+## Hosting (Nominalia): limitaciones conocidas
+
+- **No ejecuta PHP:** los `.php` se sirven como texto y el POST devuelve 403. El formulario de voluntariado muestra el mensaje de respaldo con el email de info@. Pendiente de decidir entre activar PHP en el plan, un formulario que abra el email o un servicio externo (esta última opción obliga a actualizar la política de privacidad). No subas `voluntariado.php` mientras tanto.
+- **HTTPS roto:** el certificado es de otro dominio. Hay que activar el SSL gratuito en el panel y, después, redirigir http → https.
+- **Correo:** el envío por SMTP de Nominalia está aplazado por decisión del usuario.
+
+## Pendientes de la ONG (no los rellenes tú)
+
+Código Bizum ONG · si están acogidos a la Ley 49/2002 (condiciona el modal «Cómo desgravar») · nº del Registro de Asociaciones, CIF y memoria · cómo se cobra la cuota de socio · permiso para fotos de menores y pacientes · estado de los huertos · 10 u 11 proyectos de agua · qué es KAG. La lista viva está en PROYECTO.md y en la página, en las marcas amarillas.
+
+## Siguiente versión (acordado)
+
+- «Desde el terreno» con las 5 últimas publicaciones de Instagram: `instagram.php` con la API oficial (cuenta profesional y token de Meta), caché de miniaturas en el servidor y respaldo con las fotos fijas. Requiere que el hosting ejecute PHP.
+- Servir las tipografías desde el propio dominio (rendimiento y RGPD).
+- Revisar los textos legales: son una plantilla de empresa de 2021 y no mencionan el formulario, Analytics ni las cookies.

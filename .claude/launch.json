@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "C:/laragon/bin/php/7.4.11/php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8080", "-t", "."],
+      "port": 8080
+    },
+    {
+      "name": "paquete-new",
+      "runtimeExecutable": "C:/laragon/bin/php/7.4.11/php.exe",
+      "runtimeArgs": ["-S", "127.0.0.1:8081", "-t", "dist"],
+      "port": 8081
+    }
+  ]
+}

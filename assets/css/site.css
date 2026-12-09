@@ -1,0 +1,507 @@
+/* Pamango Fair Life · 2026
+   Colores sacados de las fotos del Early Learning Center:
+   pizarra del aula, uniforme naranja, pupitre turquesa, mango del logo, rojo del escudo. */
+
+:root {
+  --pizarra: #12302C;
+  --pizarra-2: #1C443E;
+  --uniforme: #E8701A;
+  --uniforme-oscuro: #B4520B;   /* texto naranja sobre blanco (AA) */
+  --pupitre: #2FBF9E;
+  --pupitre-claro: #E3F6F0;
+  --mango: #F5B428;
+  --escudo: #C2381F;
+  --blanco: #FFFFFF;
+  --gris: #4A5E5A;
+
+  --display: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+  /* escala tipográfica (1.25) sobre 18px */
+  --t-sm: 0.875rem;
+  --t-base: 1.125rem;
+  --t-md: 1.375rem;
+  --t-lg: 1.75rem;
+  --t-xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --t-xxl: clamp(2.6rem, 1.6rem + 4.2vw, 4.5rem);
+
+  --ancho: 72rem;
+  --margen: clamp(1.25rem, 4vw, 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  color: var(--pizarra);
+  background: var(--blanco);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h2 { font-size: var(--t-xl); }
+h3 { font-size: var(--t-md); }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+a { color: inherit; text-decoration-color: var(--uniforme); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--uniforme-oscuro); }
+
+:focus-visible { outline: 3px solid var(--uniforme); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--ancho); margin-inline: auto; padding-inline: var(--margen); }
+
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--pizarra); color: var(--blanco); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0.5rem; }
+
+/* Botones ------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font: 700 var(--t-base)/1 var(--texto);
+  padding: 0.85em 1.3em;
+  border: 2px solid var(--uniforme);
+  border-radius: 999px;
+  background: var(--uniforme);
+  color: var(--pizarra);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.btn:hover { background: var(--mango); border-color: var(--mango); color: var(--pizarra); }
+.btn--ghost { background: transparent; border-color: currentColor; }
+.btn--ghost:hover { background: var(--pupitre-claro); border-color: var(--pizarra); }
+.btn--small { font-size: var(--t-sm); padding: 0.65em 1.1em; }
+.btn[aria-disabled="true"] { opacity: .65; cursor: not-allowed; }
+
+/* Marca para datos pendientes de la ONG: fácil de ver y de buscar */
+mark.pendiente {
+  background: repeating-linear-gradient(-45deg, #FFF4D6 0 8px, #FFE8A8 8px 16px);
+  color: var(--pizarra);
+  outline: 2px dashed var(--mango);
+  padding: 0.05em 0.4em;
+  font-size: 0.85em;
+  font-family: var(--texto);
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+/* Cabecera ------------------------------------------------------------ */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem var(--margen);
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #E4ECEA;
+}
+.top__logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: var(--t-md); }
+.top__logo img { width: 44px; height: auto; }
+.top__nav { display: flex; align-items: center; gap: 1.5rem; }
+.top__links { display: flex; align-items: center; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.top__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 700; font-size: var(--t-sm); }
+.top__links a:hover { text-decoration: underline; text-decoration-color: var(--uniforme); }
+.top__nav .btn--small { min-height: 44px; }
+.top__menu { display: none; }
+
+@media (max-width: 860px) {
+  .top__logo span { display: none; }
+  .top__nav { gap: 0.5rem; }
+  .top__menu {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
+    font: 700 var(--t-sm)/1 var(--texto); color: var(--pizarra);
+    background: none; border: 2px solid currentColor; border-radius: 999px; cursor: pointer;
+  }
+  .top__menu[aria-expanded="true"] { background: var(--pupitre-claro); }
+  .top__links {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 0.5rem var(--margen) 1rem;
+    background: var(--blanco);
+    border-bottom: 1px solid #E4ECEA;
+    box-shadow: 0 12px 24px rgba(18,48,44,.12);
+  }
+  .top__links.abierto { display: flex; }
+  .top__links a { width: 100%; font-size: var(--t-base); border-bottom: 1px solid #EEF3F1; }
+}
+
+/* Portada ------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: calc(var(--ancho) + 10rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(3rem, 7vw, 6rem) var(--margen);
+}
+.hero h1 { font-size: var(--t-xxl); letter-spacing: -0.01em; margin-bottom: 0.4em; }
+.hero__lead { font-size: var(--t-md); line-height: 1.5; color: var(--gris); }
+.hero__lead strong { color: var(--pizarra); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.hero__photo { position: relative; margin: 0; padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem); }
+/* bloque naranja (uniforme) que sale por la derecha, con la franja turquesa (pupitre) debajo */
+.hero__photo::before {
+  content: ""; position: absolute; inset: 0 0 0 18%;
+  background: var(--uniforme);
+  border-bottom: 14px solid var(--pupitre);
+  z-index: -1;
+}
+.hero__photo > img:first-child { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero__crest {
+  position: absolute; left: -1.25rem; bottom: -2.25rem;
+  width: clamp(88px, 11vw, 132px);
+  border-radius: 50%;
+  border: 5px solid var(--blanco);
+  background: var(--blanco);
+  box-shadow: 0 6px 20px rgba(18,48,44,.18);
+}
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 1.25rem; padding-right: var(--margen); }
+  .hero__photo { margin-right: calc(var(--margen) * -1); order: -1; }
+  .hero__crest { left: auto; right: calc(var(--margen) + 0.5rem); }
+}
+/* Móvil: foto más baja y texto más compacto para que «Haz un donativo» se vea al entrar */
+@media (max-width: 600px) {
+  .hero { gap: 1.25rem; padding-bottom: 2.5rem; }
+  .hero__photo { padding: 0.75rem 0 0.75rem 0.75rem; }
+  .hero__photo > img:first-child { aspect-ratio: 2 / 1; }
+  .hero__crest { width: 72px; bottom: -1.5rem; border-width: 4px; }
+  .hero h1 { font-size: 2.25rem; margin-bottom: 0.3em; }
+  .hero__lead { font-size: var(--t-base); }
+  .hero__actions { margin-top: 1.25rem; }
+}
+
+/* Diario de obra ------------------------------------------------------ */
+.obra { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--pupitre-claro); }
+.obra .intro { font-size: var(--t-md); line-height: 1.5; color: var(--gris); }
+
+.diario {
+  --paso: 2.25rem;
+  list-style: none;
+  counter-reset: paso;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(9.5rem, 1fr));
+  gap: 1.5rem;
+  max-width: calc(var(--ancho) + 6rem);
+  margin: 2.5rem auto 0;
+  padding: 0 var(--margen) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  position: relative;
+}
+.diario li { counter-increment: paso; scroll-snap-align: start; position: relative; padding-top: calc(var(--paso) + 1rem); }
+/* línea que une los pasos */
+.diario li::before {
+  content: ""; position: absolute; top: calc(var(--paso) / 2 - 2px); left: 0; right: -1.5rem; height: 4px;
+  background: var(--pupitre);
+}
+.diario li:last-child::before { right: 0; background: linear-gradient(90deg, var(--pupitre), var(--uniforme)); }
+/* número del paso */
+.diario li::after {
+  content: counter(paso);
+  position: absolute; top: 0; left: 0;
+  width: var(--paso); height: var(--paso);
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--pizarra); color: var(--blanco);
+  font: 700 var(--t-base)/1 var(--display);
+}
+.diario li:last-child::after { background: var(--uniforme); color: var(--pizarra); }
+.diario img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 0.9rem; }
+.diario p { margin: 0; font-size: var(--t-base); line-height: 1.4; }
+.diario .diario__fecha { font-family: var(--display); font-weight: 700; font-size: var(--t-sm); color: var(--uniforme-oscuro); margin-bottom: 0.2rem; }
+
+.diario:focus-visible { outline-offset: -3px; }
+.diario__pista { display: none; }
+
+/* Los cinco pasos caben hasta ~900 px; por debajo, carrusel con pista y fundido a la derecha */
+@media (max-width: 900px) {
+  .diario {
+    grid-template-columns: repeat(5, 15rem);
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .diario__pista { display: block; margin: 0.5rem auto 0; font-size: var(--t-sm); color: var(--gris); }
+}
+@media (max-width: 1150px) and (min-width: 901px) {
+  .diario { gap: 1rem; }
+  .diario li::before { right: -1rem; }
+}
+
+/* Agua y salud -------------------------------------------------------- */
+.tema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--margen);
+}
+.tema__photo img { width: 100%; object-fit: cover; }
+.tema--agua .tema__photo img { aspect-ratio: 4 / 5; max-height: 38rem; object-position: center 0; }
+.tema--salud .tema__photo { order: 2; }
+.tema--salud .tema__photo img { aspect-ratio: 4 / 3; }
+.tema__also { padding-top: 1rem; border-top: 2px solid var(--pupitre-claro); color: var(--gris); }
+.tema h2 { position: relative; padding-top: 1.1rem; }
+.tema h2::before { content: ""; position: absolute; top: 0; left: 0; width: 3rem; height: 6px; background: var(--pupitre); }
+.tema--salud h2::before { background: var(--escudo); }
+
+.programas { display: grid; gap: 0; margin: 1.5rem 0 0; }
+.programas div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid #DCE6E3; }
+.programas div:last-child { border-bottom: 1px solid #DCE6E3; }
+.programas dt { font-family: var(--display); font-weight: 700; font-size: var(--t-md); }
+.programas dd { margin: 0; color: var(--gris); align-self: center; }
+
+@media (max-width: 860px) {
+  .tema { grid-template-columns: 1fr; }
+  .tema--salud .tema__photo { order: 0; }
+  .tema--agua .tema__photo img { aspect-ratio: 4 / 3; }
+}
+
+/* Quiénes somos ------------------------------------------------------- */
+.nosotros { padding: clamp(3.5rem, 8vw, 7rem) 0; background: #FFF6E2; }
+/* La entrada se lee como una declaración: en la letra de los titulares y más grande */
+.nosotros__entrada { font-family: var(--display); font-weight: 500; font-size: var(--t-md); line-height: 1.45; color: var(--pizarra); max-width: 34em; }
+.nosotros p { max-width: 38em; }
+/* El lema de la ONG, la frase que más confianza transmite */
+.nosotros__lema { margin: 2.25rem 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 6px solid var(--uniforme); }
+.nosotros__lema p { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--t-xl); line-height: 1.15; color: var(--pizarra); text-wrap: balance; }
+.compromisos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.compromisos li { position: relative; padding-left: 2.25rem; line-height: 1.5; color: var(--gris); }
+.compromisos li::before {
+  content: ""; position: absolute; left: 0; top: 0.2em;
+  width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--pupitre) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5 10.5l3.2 3.2L15 7%27 fill=%27none%27 stroke=%27%2312302C%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center / 80% no-repeat;
+}
+.compromisos strong { color: var(--pizarra); }
+.nosotros .equipo { background: var(--blanco); }
+.nosotros__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); }
+.nosotros__lateral { align-self: start; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.nosotros__logo { width: clamp(140px, 14vw, 200px); height: auto; }
+.nosotros__lateral .equipo { align-self: stretch; }
+.equipo { padding: 1.5rem 1.75rem; background: var(--pupitre-claro); border-left: 6px solid var(--mango); }
+.equipo h3 { font-size: var(--t-base); margin-bottom: 0.8rem; }
+.equipo ul { list-style: none; margin: 0; padding: 0; }
+.equipo li { padding: 0.45rem 0; display: flex; flex-direction: column; line-height: 1.3; }
+.equipo li + li { border-top: 1px solid rgba(18,48,44,.12); }
+.equipo li strong { font-weight: 700; }
+.equipo li { color: var(--gris); font-size: var(--t-sm); }
+.equipo li strong { color: var(--pizarra); font-size: var(--t-base); }
+
+@media (max-width: 760px) { .nosotros__grid { grid-template-columns: 1fr; } .nosotros__lateral { gap: 1rem; } .nosotros__logo { width: 120px; } }
+
+/* Colaborar (pizarra) ------------------------------------------------- */
+.colaborar { background: var(--pizarra); color: var(--blanco); padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.colaborar h2 { color: var(--blanco); }
+.colaborar a:not(.btn) { color: var(--blanco); }
+.vias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin-top: 2.5rem; }
+.via { display: flex; flex-direction: column; align-items: flex-start; padding-top: 1.25rem; border-top: 4px solid var(--mango); }
+.via:nth-child(2) { border-top-color: var(--pupitre); }
+.via:nth-child(3) { border-top-color: var(--uniforme); }
+.via p { color: #CFE0DC; }
+/* el texto crece, los botones quedan siempre en la misma línea */
+.via > p:not(.via__otros) { flex: 1; }
+.via .via__otros { margin: 1rem 0 0; font-size: var(--t-sm); line-height: 1.5; height: 1.5em; }
+.via:not(:has(.via__otros))::after { content: ""; display: block; font-size: var(--t-sm); height: calc(1rem + 1.5em); }
+
+@media (max-width: 860px) { .vias { grid-template-columns: 1fr; gap: 2.5rem; } .via::after { display: none !important; } }
+
+/* Pie ----------------------------------------------------------------- */
+.pie { padding: clamp(3rem, 6vw, 4.5rem) 0 1.5rem; font-size: var(--t-sm); background: var(--pizarra-2); color: #CFE0DC; }
+.pie a { color: var(--blanco); }
+.pie p { margin: 0 0 0.5rem; }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie h2 { font-size: var(--t-base); color: var(--blanco); margin: 0 0 0.5rem; }
+
+/* Desde el terreno: tira de fotos que cierra la página con caras y lugar */
+.pie__terreno-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
+.pie__terreno h2 { font-size: var(--t-lg); margin: 0; }
+.pie__terreno-cabecera a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-color: var(--uniforme); }
+.pie__fotos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.pie__fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.pie__fotos li:nth-child(odd) img { border-bottom: 5px solid var(--uniforme); }
+.pie__fotos li:nth-child(even) img { border-bottom: 5px solid var(--pupitre); }
+
+/* Tres columnas: quiénes somos en una frase, la web, contacto */
+.pie__columnas {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 2.5rem);
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.pie__marca p:not(.pie__nombre) { max-width: 22em; }
+.pie__logo { width: 64px; height: 64px; padding: 7px; object-fit: contain; border-radius: 50%; background: var(--blanco); margin-bottom: 0.75rem; }
+.pie__nombre { font-family: var(--display); font-weight: 700; font-size: var(--t-md); color: var(--blanco); }
+.pie__marca .btn { margin-top: 0.5rem; min-height: 44px; }
+.pie__col a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+.pie__col a:hover { text-decoration: underline; text-decoration-color: var(--uniforme); }
+
+/* Franja legal y de confianza */
+.pie__legal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem;
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.14);
+}
+.pie__legal p { margin: 0; }
+.pie__legal ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+.pie__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 860px) {
+  .pie__fotos { grid-template-columns: repeat(5, 9rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+  .pie__fotos li { scroll-snap-align: start; }
+  .pie__columnas { grid-template-columns: 1fr 1fr; }
+  .pie__marca { grid-column: 1 / -1; }
+}
+
+/* Ventanas (donar y voluntariado) ------------------------------------ */
+.ventana {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 0;
+  border-top: 8px solid var(--uniforme);
+  color: var(--pizarra);
+  box-shadow: 0 20px 60px rgba(18,48,44,.35);
+}
+.ventana::backdrop { background: rgba(18,48,44,.6); }
+.ventana[open] { animation: abrir .2s ease-out; }
+@keyframes abrir { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .ventana[open] { animation: none; } }
+.ventana h2 { font-size: var(--t-lg); padding-right: 2.5rem; }
+.ventana__cerrar { position: absolute; top: 0.75rem; right: 0.75rem; }
+.ventana__cerrar button { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--pupitre-claro); color: var(--pizarra); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.ventana__cerrar button:hover { background: var(--mango); }
+
+.metodo { padding: 1.25rem 0; border-top: 1px solid #DCE6E3; }
+.metodo h3 { font-size: var(--t-base); margin-bottom: 0.4rem; }
+.metodo p { margin-bottom: 0.6rem; }
+.metodo--socio { margin: 0 -0.25rem; padding: 1.25rem; background: var(--pupitre-claro); border-top: 0; border-left: 5px solid var(--pupitre); }
+.metodo__pendiente { margin: 0.75rem 0 0; font-size: var(--t-sm); }
+.dato { font-size: var(--t-md); margin: 0; }
+.dato--copiar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.dato code { font-family: var(--texto); font-weight: 700; letter-spacing: 0.04em; }
+.nota { font-size: var(--t-sm); color: var(--gris); border-top: 1px solid #DCE6E3; padding-top: 1rem; margin-bottom: 0; }
+
+.formulario { display: grid; gap: 1rem; margin-top: 1rem; }
+.formulario label { display: block; font-weight: 700; font-size: var(--t-sm); }
+.formulario label > input, .formulario label > select, .formulario label > textarea { display: block; margin-top: 0.35rem; }
+.formulario .opcional { font-weight: 400; color: var(--gris); }
+.formulario input, .formulario select, .formulario textarea {
+  font: 400 var(--t-base)/1.4 var(--texto);
+  color: var(--pizarra);
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #C5D4D0;
+  border-radius: 6px;
+  background: var(--blanco);
+  width: 100%;
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus { border-color: var(--pupitre); outline: 3px solid rgba(47,191,158,.3); outline-offset: 0; }
+.formulario .check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; }
+.formulario .check input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; accent-color: var(--uniforme); flex: none; }
+.formulario .btn { justify-self: start; }
+.formulario__estado { margin: 0; font-weight: 700; }
+.formulario__estado.ok { color: #1E7A5F; }
+.formulario__estado.error { color: var(--escudo); }
+.hp { position: absolute !important; left: -9999px; }
+
+/* Aviso de cookies ---------------------------------------------------- */
+.cookies {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 20;
+  max-width: 40rem; margin-inline: auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--blanco); color: var(--pizarra);
+  border-left: 6px solid var(--mango);
+  box-shadow: 0 10px 40px rgba(18,48,44,.25);
+  font-size: var(--t-sm);
+}
+.cookies[hidden] { display: none; }
+.cookies p { margin: 0; flex: 1 1 18rem; }
+.cookies__botones { display: flex; gap: 0.5rem; }
+.cookies .btn { min-height: 44px; }
+@media (max-width: 600px) {
+  .cookies { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.75rem 1rem; gap: 0.5rem 0.75rem; flex-wrap: nowrap; }
+  .cookies p { flex: 1 1 auto; line-height: 1.35; }
+  .cookies__botones { flex-direction: column; }
+  .cookies .btn { min-height: 40px; padding-inline: 1rem; }
+}
+
+/* Después de la obra -------------------------------------------------  */
+.obra__despues { margin-top: 2rem; padding-left: 1rem; border-left: 4px solid var(--uniforme); font-size: var(--t-md); line-height: 1.5; }
+
+
+/* Textos legales (página propia y ventana) ---------------------------- */
+.legal h1 { font-size: var(--t-xl); margin-bottom: 1rem; }
+.legal h2 { font-size: var(--t-md); margin: 2rem 0 0.5rem; }
+.legal p, .legal li { font-size: 1rem; line-height: 1.65; max-width: 70ch; }
+.legal ul { padding-left: 1.25rem; margin: 0 0 1em; }
+.legal li { margin-bottom: 0.3rem; }
+.legal a { overflow-wrap: anywhere; }
+main.legal { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(3rem, 7vw, 6rem); }
+
+.ventana--legal { width: min(46rem, calc(100vw - 2rem)); }
+.ventana--legal .legal h1 { font-size: var(--t-lg); padding-right: 2.5rem; }
+.ventana--legal .ventana__cerrar { position: sticky; top: 0; float: right; margin: -0.5rem -0.5rem 0 0; z-index: 1; }
+
+/* Desgravar ------------------------------------------------------------ */
+.desgrava-aviso { margin-top: 0.5rem; padding: 1rem 1.25rem; background: var(--pupitre-claro); border-left: 6px solid var(--pupitre); }
+.desgrava-aviso p { margin: 0 0 0.75rem; }
+
+.tramos { margin: 0; display: grid; gap: 0.5rem; }
+.tramos div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
+.tramos dt { font-family: var(--display); font-weight: 700; font-size: var(--t-lg); line-height: 1; color: var(--uniforme-oscuro); }
+.tramos dd { margin: 0; }
+
+.calculadora { background: var(--pupitre-claro); padding: 1.25rem; border-top: 0; margin: 0.5rem 0; }
+.calculadora__campo { display: block; font-weight: 700; font-size: var(--t-sm); }
+.calculadora__input { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; font-size: var(--t-md); font-weight: 700; }
+.calculadora__input input { width: 8rem; font: 700 var(--t-md)/1.2 var(--texto); color: var(--pizarra); padding: 0.4rem 0.6rem; border: 2px solid #C5D4D0; border-radius: 6px; }
+.calculadora__input input:focus { border-color: var(--pupitre); outline: 3px solid rgba(47,191,158,.3); outline-offset: 0; }
+.calculadora__check { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.9rem 0; font-size: var(--t-sm); }
+.calculadora__check input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--uniforme); flex: none; }
+.calculadora__resultado { font-size: var(--t-md); line-height: 1.4; margin: 0 0 0.25rem; }
+.calculadora__resultado strong { font-family: var(--display); }
+.calculadora__nota { font-size: var(--t-sm); color: var(--gris); margin: 0; }
+
+.pasos { margin: 0; padding-left: 1.4rem; }
+.pasos li { margin-bottom: 0.4rem; }
+
+/* Orillas ------------------------------------------------------------- */
+/* Gambia es el país que sigue al río: los bloques de color no se cortan en
+   línea recta, se encuentran como una orilla. Tres trazos distintos para que
+   no se note el patrón; la forma es una máscara y el color, el del bloque. */
+.obra, .nosotros, .colaborar, .pie { position: relative; }
+.obra::before, .obra::after, .nosotros::before, .colaborar::before, .pie::before {
+  content: ""; position: absolute; left: 0; right: 0;
+  height: clamp(14px, 2.6vw, 34px);
+  background: inherit;
+  -webkit-mask: var(--orilla) center / 100% 100% no-repeat;
+          mask: var(--orilla) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.obra::before, .nosotros::before, .colaborar::before, .pie::before { bottom: calc(100% - 1px); }
+.obra::after { top: calc(100% - 1px); transform: scaleY(-1); }
+
+.obra::before {
+  --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C120 8 220 30 360 18S600 4 760 20S1020 34 1200 14V40Z'/%3E%3C/svg%3E");
+}
+.obra::after, .colaborar::before {
+  --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V16C160 30 300 6 470 20S760 34 900 18S1110 6 1200 22V40Z'/%3E%3C/svg%3E");
+}
+.nosotros::before, .pie::before {
+  --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C90 14 210 12 330 24S560 36 700 22S980 6 1200 20V40Z'/%3E%3C/svg%3E");
+}
