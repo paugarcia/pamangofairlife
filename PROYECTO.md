@@ -140,3 +140,19 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 
 - Nuevo `AGENTS.md` con el contexto para cualquier agente: reglas (no inventar datos, marcar pendientes, privacidad, sin credenciales), estructura, sistema de diseño, mínimos de calidad, trabajo en local, publicación en /new y limitaciones del hosting.
 - Nuevo `scripts/empaquetar-new.js` para regenerar `dist/new/`. `dist/` queda en `.gitignore`.
+
+### 2026-12-10 · Revisión de 20 puntos antes de publicar
+
+- **Encargo:** revisar legal, seguridad, SEO, rendimiento, accesibilidad y formularios (RGPD y LSSI), arreglar lo que se pueda en el código y listar lo que falta.
+- **Analítica y cookies:** Google Tag Manager ya no se carga hasta que se pulsa «Aceptar» (antes se cargaba siempre, con el consentimiento denegado). «Rechazar» tiene el mismo estilo que «Aceptar». Nuevo «Configurar cookies» en el pie para cambiar la elección; al rechazar se borran las cookies `_ga`. Nueva `cookies.html`. Verificado: sin peticiones a Google antes de aceptar; GTM y Analytics después.
+- **Legales:** `politica.html` pasa a ser un **borrador nuevo** que describe lo que hace la web (voluntariado, emails, socios, certificados, analítica, servidor y Google Fonts), con plazos, destinatarios y derechos. La plantilla de 2021 queda en el historial de git. `aviso-legal.html`: enlace a la política de cookies, apartado «Donativos» e inscripción registral (pendientes).
+- **NIF:** G01785591 sale del aviso legal y de la política de 2021 que publicó la ONG. Ahora aparece en el pie y en «Quiénes somos». Hay que confirmar que el domicilio de Castelldefels sigue vigente.
+- **Formulario:** primera capa de protección de datos bajo la casilla, mensajes de error propios, límites de longitud y teléfono validado. En `voluntariado.php`: validación completa (área de una lista cerrada), trampa de tiempo (menos de 3 s = bot) y un máximo de 3 envíos por IP y hora (se guarda solo un hash de la IP).
+- **Compartir y SEO:** título de 56 caracteres, descripción de 141, `canonical`, Open Graph completo y Twitter Card con `images/compartir.jpg` (1200×630: logo y la escuela en obra, sin personas). `robots.txt` y `sitemap.xml` para la raíz (el empaquetador no los copia a /new).
+- **Iconos:** `favicon.ico` (16/32/48), `apple-touch-icon.png`, `site.webmanifest` con iconos de 192 y 512.
+- **Imágenes:** WebP de todas las fotos con `<picture>` y el JPG de respaldo (611 KB menos), `aula-4-720` para la portada en móvil con `preload` y `fetchpriority`. Se regeneran con `scripts/generar-imagenes.php` (GD de Laragon).
+- **404:** `404.html` con el estilo de la web, «Ir al inicio» y «Cómo puedes ayudar». `.htaccess` con la 404, cabeceras de seguridad, compresión y caché. La redirección a HTTPS y HSTS están escritas pero **comentadas**: activarlas antes del certificado dejaría la web sin servicio.
+- **Empaquetador:** incluye las páginas e iconos nuevos, minifica el CSS (27 → 22 KB), añade `?v=` a CSS y JS y adapta la 404 y el `.htaccess` a /new.
+- **Accesibilidad:** cabecera, pie y aviso de cookies con zonas táctiles de 44 px. Contraste AA comprobado en la portada y las ventanas, sin fallos. A 360 px no hay scroll horizontal y «Haz un donativo» queda por encima del aviso de cookies.
+- **Enlaces:** todos responden. LinkedIn devuelve 429 a los robots, lo normal. Se actualiza el enlace de Edge, que redirigía.
+- **Bloquea la publicación:** HTTPS (certificado de otro dominio), revisión de la política por la ONG, Ley 49/2002 (la web promete que «Hacienda te devuelve hasta el 80 %»), Registro de Asociaciones, código Bizum, el formulario sin PHP y el permiso para las fotos de menores (también en la portada).

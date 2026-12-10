@@ -1,0 +1,14 @@
+{
+  "name": "Pamango Fair Life",
+  "short_name": "Pamango",
+  "description": "ONG en Gambia: escuela, agua y salud.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#12302C",
+  "icons": [
+    { "src": "images/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/iconos/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

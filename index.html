@@ -3,27 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Google Tag Manager, con Consent Mode v2: no se guarda nada hasta que la persona acepta -->
+  <!-- Google Tag Manager, con Consent Mode v2. No se carga nada de Google hasta que la persona acepta:
+       el script lo inserta site.js (cargarAnalitica) solo si localStorage['pfl-cookies'] === 'si'. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {
-      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-      analytics_storage: localStorage.getItem('pfl-cookies') === 'si' ? 'granted' : 'denied'
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'
     });
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-    j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-PBHK9W2W');
   </script>
-  <title>Pamango Fair Life · ONG en Gambia</title>
-  <meta name="description" content="Pamango Fair Life es una ONG que trabaja en Gambia: una escuela infantil en Temanto-Kussun, 11 proyectos de agua y expediciones de salud. Descubre cómo colaborar.">
+  <title>Pamango Fair Life · ONG en Gambia: escuela, agua y salud</title>
+  <meta name="description" content="ONG en Gambia desde 2020: una escuela infantil en Temanto-Kussun, proyectos de agua y expediciones de salud. Descubre cómo donar o colaborar.">
+  <link rel="canonical" href="https://pamangofairlife.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pamango Fair Life">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://pamangofairlife.com/">
   <meta property="og:title" content="Pamango Fair Life · Abrimos una escuela en Gambia">
   <meta property="og:description" content="Escuela, agua y salud en Gambia. Haz un donativo, hazte voluntario o dona material.">
-  <meta property="og:image" content="https://pamangofairlife.com/images/2026/aula-4.jpg">
-  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pamangofairlife.com/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de Pamango Fair Life junto a la escuela en obra, con la estructura del tejado.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pamango Fair Life · Abrimos una escuela en Gambia">
+  <meta name="twitter:description" content="Escuela, agua y salud en Gambia. Haz un donativo, hazte voluntario o dona material.">
+  <meta name="twitter:image" content="https://pamangofairlife.com/images/compartir.jpg">
   <meta name="theme-color" content="#12302C">
-  <link rel="icon" href="images/logo-240.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="images/iconos/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="images/2026/aula-4.webp" imagesrcset="images/2026/aula-4-720.webp 720w, images/2026/aula-4.webp 1080w" imagesizes="(max-width: 860px) 100vw, 50vw" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@500;700&display=swap">
@@ -64,10 +75,10 @@
       </div>
     </div>
     <figure class="hero__photo">
-      <img src="images/2026/aula-4.jpg" width="1080" height="720"
-           alt="Niños y niñas con uniforme naranja sentados en los pupitres turquesa del aula nueva; otros niños miran por la ventana.">
-      <img class="hero__crest" src="images/2026/escudo-280.jpg" width="280" height="265"
-           alt="Escudo del Pamango Early Learning Center: un mango sobre un libro abierto y el lema «Where every child begins their journey».">
+      <picture><source type="image/webp" srcset="images/2026/aula-4-720.webp 720w, images/2026/aula-4.webp 1080w" sizes="(max-width: 860px) 100vw, 50vw"><img src="images/2026/aula-4.jpg" srcset="images/2026/aula-4-720.jpg 720w, images/2026/aula-4.jpg 1080w" sizes="(max-width: 860px) 100vw, 50vw" width="1080" height="720" fetchpriority="high"
+           alt="Niños y niñas con uniforme naranja sentados en los pupitres turquesa del aula nueva; otros niños miran por la ventana."></picture>
+      <picture><source type="image/webp" srcset="images/2026/escudo-280.webp"><img class="hero__crest" src="images/2026/escudo-280.jpg" width="280" height="265"
+           alt="Escudo del Pamango Early Learning Center: un mango sobre un libro abierto y el lema «Where every child begins their journey»."></picture>
     </figure>
   </section>
 
@@ -79,32 +90,32 @@
     </div>
     <ol class="diario" tabindex="0" aria-label="Diario de obra, de octubre a diciembre de 2025">
       <li>
-        <img src="images/2026/obra-bloques-520.jpg" srcset="images/2026/obra-bloques-520.jpg 520w, images/2026/obra-bloques.jpg 1400w" sizes="(max-width: 900px) 15rem, 18vw" width="1400" height="933" loading="lazy"
-             alt="Cientos de bloques de cemento secándose al sol junto a un grupo de jóvenes y un tractor con arena.">
+        <picture><source type="image/webp" srcset="images/2026/obra-bloques-520.webp 520w, images/2026/obra-bloques.webp 1400w" sizes="(max-width: 900px) 15rem, 18vw"><img src="images/2026/obra-bloques-520.jpg" srcset="images/2026/obra-bloques-520.jpg 520w, images/2026/obra-bloques.jpg 1400w" sizes="(max-width: 900px) 15rem, 18vw" width="1400" height="933" loading="lazy"
+             alt="Cientos de bloques de cemento secándose al sol junto a un grupo de jóvenes y un tractor con arena."></picture>
         <p class="diario__fecha">Octubre 2025</p>
         <p>Fabricamos los bloques en el mismo terreno.</p>
       </li>
       <li>
-        <img src="images/2026/obra-cimientos-520.jpg" srcset="images/2026/obra-cimientos-520.jpg 520w, images/2026/obra-cimientos.jpg 1280w" sizes="(max-width: 900px) 15rem, 18vw" width="1280" height="960" loading="lazy"
-             alt="Varios hombres cavan las zanjas de los cimientos en tierra roja.">
+        <picture><source type="image/webp" srcset="images/2026/obra-cimientos-520.webp 520w, images/2026/obra-cimientos.webp 1280w" sizes="(max-width: 900px) 15rem, 18vw"><img src="images/2026/obra-cimientos-520.jpg" srcset="images/2026/obra-cimientos-520.jpg 520w, images/2026/obra-cimientos.jpg 1280w" sizes="(max-width: 900px) 15rem, 18vw" width="1280" height="960" loading="lazy"
+             alt="Varios hombres cavan las zanjas de los cimientos en tierra roja."></picture>
         <p class="diario__fecha">Octubre 2025</p>
         <p>Cavamos los cimientos.</p>
       </li>
       <li>
-        <img src="images/2026/obra-muros-520.jpg" srcset="images/2026/obra-muros-520.jpg 520w, images/2026/obra-muros.jpg 1080w" sizes="(max-width: 900px) 15rem, 18vw" width="1080" height="810" loading="lazy"
-             alt="Los muros de bloques ya levantados, con los huecos de puertas y ventanas.">
+        <picture><source type="image/webp" srcset="images/2026/obra-muros-520.webp 520w, images/2026/obra-muros.webp 1080w" sizes="(max-width: 900px) 15rem, 18vw"><img src="images/2026/obra-muros-520.jpg" srcset="images/2026/obra-muros-520.jpg 520w, images/2026/obra-muros.jpg 1080w" sizes="(max-width: 900px) 15rem, 18vw" width="1080" height="810" loading="lazy"
+             alt="Los muros de bloques ya levantados, con los huecos de puertas y ventanas."></picture>
         <p class="diario__fecha">Noviembre 2025</p>
         <p>Suben los muros.</p>
       </li>
       <li>
-        <img src="images/2026/obra-tejado-520.jpg" srcset="images/2026/obra-tejado-520.jpg 520w, images/2026/obra-tejado.jpg 1020w" sizes="(max-width: 900px) 15rem, 18vw" width="1020" height="765" loading="lazy"
-             alt="La estructura de madera del tejado sobre el edificio terminado.">
+        <picture><source type="image/webp" srcset="images/2026/obra-tejado-520.webp 520w, images/2026/obra-tejado.webp 1020w" sizes="(max-width: 900px) 15rem, 18vw"><img src="images/2026/obra-tejado-520.jpg" srcset="images/2026/obra-tejado-520.jpg 520w, images/2026/obra-tejado.jpg 1020w" sizes="(max-width: 900px) 15rem, 18vw" width="1020" height="765" loading="lazy"
+             alt="La estructura de madera del tejado sobre el edificio terminado."></picture>
         <p class="diario__fecha">Noviembre 2025</p>
         <p>Colocamos el tejado.</p>
       </li>
       <li>
-        <img src="images/2026/aula-1-520.jpg" srcset="images/2026/aula-1-520.jpg 520w, images/2026/aula-1.jpg 1080w" sizes="(max-width: 900px) 15rem, 18vw" width="1080" height="720" loading="lazy"
-             alt="Alumnos pequeños con uniforme naranja sentados en los pupitres.">
+        <picture><source type="image/webp" srcset="images/2026/aula-1-520.webp 520w, images/2026/aula-1.webp 1080w" sizes="(max-width: 900px) 15rem, 18vw"><img src="images/2026/aula-1-520.jpg" srcset="images/2026/aula-1-520.jpg 520w, images/2026/aula-1.jpg 1080w" sizes="(max-width: 900px) 15rem, 18vw" width="1080" height="720" loading="lazy"
+             alt="Alumnos pequeños con uniforme naranja sentados en los pupitres."></picture>
         <p class="diario__fecha">Diciembre 2025</p>
         <p>Los primeros alumnos ocupan las aulas.</p>
       </li>
@@ -118,8 +129,8 @@
   <!-- Agua -->
   <section class="tema tema--agua" id="agua" aria-labelledby="agua-titulo">
     <div class="tema__photo">
-      <img src="images/2026/agua-deposito.jpg" width="720" height="1280" loading="lazy"
-           alt="La comunidad reunida al pie de un depósito de agua elevado con una placa solar.">
+      <picture><source type="image/webp" srcset="images/2026/agua-deposito.webp"><img src="images/2026/agua-deposito.jpg" width="720" height="1280" loading="lazy"
+           alt="La comunidad reunida al pie de un depósito de agua elevado con una placa solar."></picture>
     </div>
     <div class="tema__text">
       <h2 id="agua-titulo">Agua limpia cerca de casa</h2>
@@ -133,8 +144,8 @@
   <!-- Salud -->
   <section class="tema tema--salud" id="salud" aria-labelledby="salud-titulo">
     <div class="tema__photo">
-      <img src="images/2026/salud-escuela-800.jpg" srcset="images/2026/salud-escuela-800.jpg 800w, images/2026/salud-escuela.jpg 1400w" sizes="(max-width: 860px) 100vw, 36rem" width="1400" height="788" loading="lazy"
-           alt="Voluntarias con camiseta azul atienden a niños en una escuela, junto a una pizarra con la fecha 22 de abril de 2026.">
+      <picture><source type="image/webp" srcset="images/2026/salud-escuela-800.webp 800w, images/2026/salud-escuela.webp 1400w" sizes="(max-width: 860px) 100vw, 36rem"><img src="images/2026/salud-escuela-800.jpg" srcset="images/2026/salud-escuela-800.jpg 800w, images/2026/salud-escuela.jpg 1400w" sizes="(max-width: 860px) 100vw, 36rem" width="1400" height="788" loading="lazy"
+           alt="Voluntarias con camiseta azul atienden a niños en una escuela, junto a una pizarra con la fecha 22 de abril de 2026."></picture>
     </div>
     <div class="tema__text">
       <h2 id="salud-titulo">Expediciones de salud</h2>
@@ -160,7 +171,7 @@
         <ul class="compromisos">
           <li><strong>Sobre el terreno.</strong> Desde la primera expedición, en 2021, Darío ha estado en todas.</li>
           <li><strong>Con las comunidades.</strong> Proyectos pequeños, que responden a necesidades reales. Las comunidades los hacen suyos y los mantienen.</li>
-          <li><strong>Con las cuentas claras.</strong> <mark class="pendiente">Pendiente: nº del Registro de Asociaciones, CIF y memoria anual</mark></li>
+          <li><strong>Con las cuentas claras.</strong> NIF G01785591. <mark class="pendiente">Pendiente: nº del Registro de Asociaciones y memoria anual</mark></li>
         </ul>
       </div>
       <div class="nosotros__lateral">
@@ -187,7 +198,7 @@
         <article class="via">
           <h3>Haz un donativo</h3>
           <p>Cada aportación paga material escolar, el mantenimiento del agua y las expediciones de salud. Los alumnos de la cooperativa escolar CONABE, del Col·legi Sant Lluís de Begues, nos donaron 300 €.</p>
-          <button class="btn" type="button" data-open="dialog-donar">Donar ahora</button>
+          <button class="btn" type="button" data-open="dialog-donar">Donar</button>
         </article>
         <article class="via">
           <h3>Hazte voluntario</h3>
@@ -213,11 +224,11 @@
       <a href="https://www.instagram.com/pamangofairlife/" target="_blank" rel="noopener">Síguenos en Instagram: @pamangofairlife</a>
     </div>
     <ul class="pie__fotos">
-      <li><img src="images/2026/aula-2-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Niños y niñas con uniforme naranja en los pupitres del aula."></li>
-      <li><img src="images/2026/obra-primera-piedra-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Un hombre coloca la primera piedra de la escuela entre los vecinos."></li>
-      <li><img src="images/2026/agua-torre-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Torre de agua con el depósito en lo alto."></li>
-      <li><img src="images/2026/salud-fisio-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Un fisioterapeuta trata a un niño tumbado en una camilla."></li>
-      <li><img src="images/2026/salud-bebe-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Una sanitaria atiende a un bebé en la consulta de la expedición."></li>
+      <li><picture><source type="image/webp" srcset="images/2026/aula-2-cuadrada.webp"><img src="images/2026/aula-2-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Niños y niñas con uniforme naranja en los pupitres del aula."></picture></li>
+      <li><picture><source type="image/webp" srcset="images/2026/obra-primera-piedra-cuadrada.webp"><img src="images/2026/obra-primera-piedra-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Un hombre coloca la primera piedra de la escuela entre los vecinos."></picture></li>
+      <li><picture><source type="image/webp" srcset="images/2026/agua-torre-cuadrada.webp"><img src="images/2026/agua-torre-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Torre de agua con el depósito en lo alto."></picture></li>
+      <li><picture><source type="image/webp" srcset="images/2026/salud-fisio-cuadrada.webp"><img src="images/2026/salud-fisio-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Un fisioterapeuta trata a un niño tumbado en una camilla."></picture></li>
+      <li><picture><source type="image/webp" srcset="images/2026/salud-bebe-cuadrada.webp"><img src="images/2026/salud-bebe-cuadrada.jpg" width="400" height="400" loading="lazy" alt="Una sanitaria atiende a un bebé en la consulta de la expedición."></picture></li>
     </ul>
   </section>
 
@@ -250,10 +261,12 @@
   </div>
 
   <div class="pie__legal wrap">
-    <p><mark class="pendiente">Pendiente: nº del Registro de Asociaciones y CIF</mark></p>
+    <p>NIF G01785591 · <mark class="pendiente">Pendiente: nº del Registro de Asociaciones</mark></p>
     <ul>
       <li><a href="politica.html">Política de privacidad</a></li>
       <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="cookies.html">Política de cookies</a></li>
+      <li><button class="pie__enlace" type="button" data-cookies-abrir>Configurar cookies</button></li>
       <li>© 2026 Pamango Fair Life</li>
     </ul>
   </div>
@@ -340,13 +353,13 @@
   <p>Cuéntanos un poco de ti y te escribiremos.</p>
   <form class="formulario" id="form-voluntario" action="voluntariado.php" method="post">
     <label>Nombre y apellidos
-      <input name="nombre" autocomplete="name" required>
+      <input name="nombre" autocomplete="name" required maxlength="120">
     </label>
     <label>Email
-      <input name="email" type="email" autocomplete="email" required>
+      <input name="email" type="email" autocomplete="email" required maxlength="160">
     </label>
     <label>Teléfono <span class="opcional">(opcional)</span>
-      <input name="telefono" type="tel" autocomplete="tel">
+      <input name="telefono" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9 +()\-]{6,30}">
     </label>
     <label>¿En qué te gustaría ayudar?
       <select name="area" required>
@@ -361,13 +374,15 @@
       </select>
     </label>
     <label>Disponibilidad y mensaje
-      <textarea name="mensaje" rows="4" placeholder="Por ejemplo: podría viajar en abril o ayudar desde Barcelona."></textarea>
+      <textarea name="mensaje" rows="4" maxlength="2000" placeholder="Por ejemplo: podría viajar en abril o ayudar desde Barcelona."></textarea>
     </label>
     <label class="hp" aria-hidden="true">No rellenes este campo <input name="web" tabindex="-1" autocomplete="off"></label>
+    <input type="hidden" name="t" value="">
     <label class="check">
       <input type="checkbox" name="privacidad" required>
       <span>He leído y acepto la <a href="politica.html" target="_blank">política de privacidad</a>.</span>
     </label>
+    <p class="formulario__rgpd"><strong>Protección de datos.</strong> Responsable: Pamango Fair Life (NIF G01785591). Finalidad: responder a tu solicitud y organizar el voluntariado. Legitimación: tu consentimiento. No cedemos tus datos a nadie salvo obligación legal. Puedes acceder, rectificar o suprimir tus datos, entre otros derechos, escribiendo a info@pamangofairlife.com. Más información en la <a href="politica.html">política de privacidad</a>.</p>
     <button class="btn" type="submit">Enviar solicitud</button>
     <p class="formulario__estado" role="status" aria-live="polite"></p>
   </form>
@@ -382,9 +397,9 @@
 
 <!-- Aviso de cookies -->
 <div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p>Usamos Google Analytics para contar visitas, solo si aceptas. <a href="politica.html">Más información</a></p>
+  <p>Usamos Google Analytics para contar visitas, solo si aceptas. <a href="cookies.html">Más información</a></p>
   <div class="cookies__botones">
-    <button class="btn btn--small btn--ghost" type="button" data-cookies="no">Rechazar</button>
+    <button class="btn btn--small" type="button" data-cookies="no">Rechazar</button>
     <button class="btn btn--small" type="button" data-cookies="si">Aceptar</button>
   </div>
 </div>

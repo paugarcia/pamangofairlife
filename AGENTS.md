@@ -14,7 +14,7 @@ La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que traba
 1. **No inventes datos.** Ni cifras, ni fechas, ni nombres, ni importes, ni datos registrales. Lo que falte se marca en la página con `<mark class="pendiente">Pendiente: …</mark>` (franjas amarillas) y se anota en PROYECTO.md. Las fuentes válidas son la ONG, sus posts de Instagram y lo que el usuario confirme.
 2. **Fotos de menores y pacientes:** el permiso de la ONG para publicarlas está pendiente. No añadas fotos nuevas de personas sin confirmación.
 3. **Nada de credenciales en el repositorio** (FTP, tokens de Meta, SMTP). Van en archivos de configuración del servidor, nunca en el código ni en el chat.
-4. **Privacidad:** Google Tag Manager funciona con Consent Mode v2 y todo denegado por defecto. No añadas scripts de terceros (widgets, embeds, píxeles) sin actualizar la política de privacidad y pasar por el aviso de cookies.
+4. **Privacidad:** Google Tag Manager no se carga hasta que la persona acepta (`cargarAnalitica` en `site.js`), con Consent Mode v2 y todo denegado por defecto. No añadas scripts de terceros (widgets, embeds, píxeles) sin actualizar la política de privacidad y pasar por el aviso de cookies.
 5. **No hagas commit ni subas al servidor sin que el usuario lo pida.**
 
 ## Estructura
@@ -22,11 +22,17 @@ La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que traba
 | Ruta | Qué es |
 | --- | --- |
 | `index.html` | La portada: única página de contenido. Incluye los modales (donar, desgravar, voluntariado, legal). |
-| `politica.html`, `aviso-legal.html` | Textos legales originales de 2021, dentro de `#texto-legal`. Se abren en modal desde la portada; sin JS funcionan como página. |
+| `politica.html`, `aviso-legal.html`, `cookies.html` | Textos legales dentro de `#texto-legal`. La política y la de cookies son borradores de 2026 pendientes de aprobar; el aviso legal es el de 2021 con añadidos. Se abren en modal desde la portada; sin JS funcionan como página. |
+| `404.html` | Página de error con rutas absolutas (`/…`); el empaquetador las cambia a `/new/…`. |
+| `.htaccess` | 404, cabeceras, compresión y caché. La redirección a HTTPS y HSTS están comentadas hasta que funcione el certificado. |
+| `robots.txt`, `sitemap.xml` | Solo para la raíz de la web definitiva. |
+| `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `images/iconos/` | Iconos. |
 | `assets/css/site.css` | Todo el CSS. Tokens al principio. |
 | `assets/js/site.js` | Todo el JS, sin dependencias: modales apilados, menú móvil, calculadora, copiar IBAN, legales en modal, cookies y formulario. |
 | `voluntariado.php` | Envío del formulario con `mail()`. **No funciona en el hosting actual** (ver «Hosting»). |
-| `images/2026/` | Fotos de la expedición de 2026. Las versiones `-520`, `-800`, `-280` y `-cuadrada` son derivadas para `srcset` y para la tira del pie. |
+| `images/2026/` | Fotos de la expedición de 2026. Las versiones `-520`, `-720`, `-800`, `-280` y `-cuadrada` son derivadas para `srcset` y para la tira del pie. Cada `.jpg` tiene su `.webp`, servido con `<picture>`. |
+| `images/compartir.jpg` | Imagen de 1200×630 para Open Graph. |
+| `scripts/generar-imagenes.php` | Regenera los `.webp`, `aula-4-720`, `compartir.jpg` y los iconos (`C:/laragon/bin/php/7.4.11/php.exe scripts/generar-imagenes.php`). |
 | `images/logo-240.png`, `logo-440.png` | Logo (cabecera/pie y «Quiénes somos»). |
 | `scripts/empaquetar-new.js` | Genera `dist/new/` para subir la versión de prueba. |
 | `dist/` | Salida generada. No se versiona. |
@@ -62,7 +68,7 @@ C:/laragon/bin/php/7.4.11/php.exe -S 127.0.0.1:8080 -t .
 
 O desde la app, con la configuración `web` de `.claude/launch.json`. Abre `http://localhost:8080/`. Para ver el aviso de cookies como un visitante nuevo, borra `localStorage['pfl-cookies']`. Tras cambiar CSS o JS, recarga sin caché.
 
-Las imágenes se optimizan con PowerShell y `System.Drawing` (máx. 1400 px, JPEG calidad 72-74). Usa `[double]` en las escalas para evitar tamaños 0×0.
+Las imágenes se optimizan con PowerShell y `System.Drawing` (máx. 1400 px, JPEG calidad 72-74). Usa `[double]` en las escalas para evitar tamaños 0×0. Después, ejecuta `scripts/generar-imagenes.php` para crear el `.webp` y envuelve la foto en `<picture>`.
 
 ## Publicar la versión de prueba (/new)
 

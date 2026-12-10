@@ -44,6 +44,8 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
+/* <picture> solo elige WebP o JPG: no crea caja, así el <img> se coloca igual que antes */
+picture { display: contents; }
 
 h1, h2, h3 {
   font-family: var(--display);
@@ -105,7 +107,7 @@ mark.pendiente {
   background: rgba(255,255,255,.96);
   border-bottom: 1px solid #E4ECEA;
 }
-.top__logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: var(--t-md); }
+.top__logo { display: flex; align-items: center; min-height: 44px; gap: 0.6rem; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: var(--t-md); }
 .top__logo img { width: 44px; height: auto; }
 .top__nav { display: flex; align-items: center; gap: 1.5rem; }
 .top__links { display: flex; align-items: center; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
@@ -159,7 +161,7 @@ mark.pendiente {
   border-bottom: 14px solid var(--pupitre);
   z-index: -1;
 }
-.hero__photo > img:first-child { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hero__photo > picture:first-child img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .hero__crest {
   position: absolute; left: -1.25rem; bottom: -2.25rem;
   width: clamp(88px, 11vw, 132px);
@@ -178,7 +180,7 @@ mark.pendiente {
 @media (max-width: 600px) {
   .hero { gap: 1.25rem; padding-bottom: 2.5rem; }
   .hero__photo { padding: 0.75rem 0 0.75rem 0.75rem; }
-  .hero__photo > img:first-child { aspect-ratio: 2 / 1; }
+  .hero__photo > picture:first-child img { aspect-ratio: 2 / 1; }
   .hero__crest { width: 72px; bottom: -1.5rem; border-width: 4px; }
   .hero h1 { font-size: 2.25rem; margin-bottom: 0.3em; }
   .hero__lead { font-size: var(--t-base); }
@@ -348,7 +350,7 @@ mark.pendiente {
 .pie__logo { width: 64px; height: 64px; padding: 7px; object-fit: contain; border-radius: 50%; background: var(--blanco); margin-bottom: 0.75rem; }
 .pie__nombre { font-family: var(--display); font-weight: 700; font-size: var(--t-md); color: var(--blanco); }
 .pie__marca .btn { margin-top: 0.5rem; min-height: 44px; }
-.pie__col a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+.pie__col a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .pie__col a:hover { text-decoration: underline; text-decoration-color: var(--uniforme); }
 
 /* Franja legal y de confianza */
@@ -437,7 +439,7 @@ mark.pendiente {
   .cookies { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.75rem 1rem; gap: 0.5rem 0.75rem; flex-wrap: nowrap; }
   .cookies p { flex: 1 1 auto; line-height: 1.35; }
   .cookies__botones { flex-direction: column; }
-  .cookies .btn { min-height: 40px; padding-inline: 1rem; }
+  .cookies .btn { min-height: 44px; padding-inline: 1rem; justify-content: center; }
 }
 
 /* Después de la obra -------------------------------------------------  */
@@ -505,3 +507,27 @@ main.legal { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(3rem, 7v
 .nosotros::before, .pie::before {
   --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C90 14 210 12 330 24S560 36 700 22S980 6 1200 20V40Z'/%3E%3C/svg%3E");
 }
+
+/* Revisión antes de publicar (diciembre de 2026) ------------------------ */
+/* «Configurar cookies» en el pie: un botón con aspecto de enlace */
+.pie__enlace {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+  font: inherit; color: var(--blanco); background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--uniforme); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+.pie__enlace:hover { color: var(--mango); }
+
+/* Información básica de protección de datos bajo el formulario */
+.formulario__rgpd { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--gris); }
+
+/* Textos legales: subtítulos y tabla de cookies */
+.legal h3 { font-size: var(--t-base); margin: 1.25rem 0 0.25rem; }
+.tabla-legal { overflow-x: auto; margin: 0 0 1em; }
+.tabla-legal table { border-collapse: collapse; font-size: 0.9375rem; min-width: 34rem; }
+.tabla-legal th, .tabla-legal td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem; border-bottom: 1px solid #D5E2DF; }
+.tabla-legal th { font-weight: 700; background: var(--pupitre-claro); }
+
+/* Página 404 */
+.error404 { padding-block: clamp(3rem, 8vw, 6rem); }
+.error404__codigo { font-family: var(--display); font-weight: 700; font-size: clamp(4rem, 3rem + 6vw, 8rem); line-height: 1; color: var(--uniforme-oscuro); margin: 0 0 0.5rem; }
+.error404 h1 { font-size: var(--t-xl); }
