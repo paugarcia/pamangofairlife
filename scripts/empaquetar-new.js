@@ -13,8 +13,9 @@ const destino = path.join(raiz, 'dist', 'new');
 const carpeta = '/new/';
 const paginas = ['index.html', 'politica.html', 'aviso-legal.html', 'cookies.html', '404.html'];
 const codigo = ['assets/css/site.css', 'assets/js/site.js'];
-const otros = ['favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', '.htaccess',
-  'voluntariado.php']; // el hosting actual no ejecuta PHP: ver AGENTS.md
+const otros = ['favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', '.htaccess'];
+// El hosting actual no ejecuta PHP (ver AGENTS.md): voluntariado.php solo se incluye con CON_PHP=1.
+if (process.env.CON_PHP === '1') otros.push('voluntariado.php');
 
 const leer = (f) => fs.readFileSync(path.join(raiz, f), 'utf8');
 const texto = [...paginas, ...codigo, 'site.webmanifest'].map(leer).join('\n');
