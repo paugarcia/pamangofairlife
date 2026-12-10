@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Solo las páginas que deben salir en Google. Los textos legales y la 404 llevan noindex. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://pamangofairlife.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>

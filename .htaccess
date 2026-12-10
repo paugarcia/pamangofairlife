@@ -1,0 +1,47 @@
+# Configuración del servidor (Apache) para la web definitiva en la raíz de pamangofairlife.com.
+# Solo funciona si el hosting es Apache y permite .htaccess: compruébalo en Nominalia tras subirlo
+# (por ejemplo, abriendo una dirección que no exista: debe salir nuestra página 404).
+# scripts/empaquetar-new.js genera una versión adaptada para /new.
+
+# Página 404 propia
+ErrorDocument 404 /404.html
+
+# --- HTTPS ---------------------------------------------------------------
+# ACTIVAR SOLO CUANDO https://pamangofairlife.com cargue sin avisos de certificado
+# (hay que activar antes el SSL gratuito en el panel de Nominalia). Si se activa antes, la web deja de verse.
+# Para activarlo, quita el «#» del principio de las 4 líneas siguientes y de la línea de HSTS.
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# RewriteRule ^ https://pamangofairlife.com%{REQUEST_URI} [R=301,L]
+#
+# HSTS: el navegador recordará durante un año que solo debe usar HTTPS. Actívalo después de
+# comprobar unos días que la redirección funciona bien (es difícil de deshacer).
+# <IfModule mod_headers.c>
+#   Header always set Strict-Transport-Security "max-age=31536000"
+# </IfModule>
+
+# --- Seguridad -------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+Options -Indexes
+
+# --- Rendimiento -----------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/manifest+json text/xml application/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp
