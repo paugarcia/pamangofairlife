@@ -165,3 +165,5 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Por defecto:** FTPS con certificado verificado. Si Nominalia no admite FTPS o su certificado no coincide, se cambia con las variables `FTP_PROTOCOLO` y `FTP_SEGURIDAD`.
 - `voluntariado.php` ya no entra en el paquete mientras el hosting no ejecute PHP (variable `CON_PHP`). El registro de la subida (`.despliegue-estado.json`) queda bloqueado en el `.htaccess`.
 - **Pendiente:** crear los secrets, borrar a mano el `voluntariado.php` que quedó en `/new` (la acción no borra lo que no subió ella) y verificar el primer despliegue. La web definitiva no se despliega sola: necesitará otro usuario FTP.
+- **Primer intento (10/12):** Nominalia no admite FTPS (error 504 al pedir TLS). Por decisión del usuario se usa FTP sin cifrar (`FTP_PROTOCOLO=ftp`): el riesgo queda acotado porque ese usuario FTP solo llega a `/new`. Después el servidor respondió `530 Login incorrect`: hay que revisar el usuario y la contraseña de los secrets.
+- La PR 1 se fusionó en `main` antes de este cambio, así que el despliegue va en una PR nueva. Se lanza con cada push a `main` (al fusionar), no desde la rama.

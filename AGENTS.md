@@ -79,7 +79,7 @@ node scripts/empaquetar-new.js
 
 Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de subir, pruébalo con el servidor `paquete-new` en `http://localhost:8081/new/`. `voluntariado.php` solo entra con `CON_PHP=1`.
 
-**Despliegue automático:** `.github/workflows/desplegar-new.yml` empaqueta y sube `dist/new/` por FTP con cada push a `rediseno-2026` (o a mano desde Actions, con opción de simular). Usa un usuario FTP con acceso solo a `/new`. Sus credenciales están en los *Secrets* del repositorio (`FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_CONTRASENA`), que crea el usuario; nunca en el código ni en el chat. Las variables opcionales están explicadas en el propio workflow. La web definitiva (raíz) **no** se despliega sola: necesitará otro usuario FTP y una decisión del usuario. Al publicarla, hay que borrar `/new` del servidor.
+**Despliegue automático:** `.github/workflows/desplegar-new.yml` empaqueta y sube `dist/new/` por FTP con cada push a `main`, es decir, al fusionar una PR (o a mano desde Actions, con opción de simular). Va por FTP sin cifrar (`FTP_PROTOCOLO=ftp`) porque Nominalia no admite FTPS. Usa un usuario FTP con acceso solo a `/new`. Sus credenciales están en los *Secrets* del repositorio (`FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_CONTRASENA`), que crea el usuario; nunca en el código ni en el chat. Las variables opcionales están explicadas en el propio workflow. La web definitiva (raíz) **no** se despliega sola: necesitará otro usuario FTP y una decisión del usuario. Al publicarla, hay que borrar `/new` del servidor.
 
 ## Hosting (Nominalia): limitaciones conocidas
 

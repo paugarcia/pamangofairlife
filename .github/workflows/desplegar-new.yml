@@ -1,10 +1,10 @@
 # Despliega la versión de prueba en pamangofairlife.com/new/ por FTP.
-# Se lanza con cada push a rediseno-2026 que toque la web, o a mano desde la pestaña Actions.
+# Se lanza con cada push a main que toque la web (al fusionar una PR), o a mano desde la pestaña Actions.
 #
 # Credenciales (nunca en el código): Settings → Secrets and variables → Actions
 #   Secrets:    FTP_SERVIDOR, FTP_USUARIO, FTP_CONTRASENA  (usuario FTP con acceso solo a /new)
 #   Variables (opcionales):
-#     FTP_PROTOCOLO  ftps (por defecto) o ftp si Nominalia no admite FTPS
+#     FTP_PROTOCOLO  ftps (por defecto) o ftp. Nominalia no admite FTPS: está en ftp
 #     FTP_SEGURIDAD  strict (por defecto) o loose si el certificado del FTP no es del dominio
 #     FTP_CARPETA    carpeta del servidor, terminada en /. Por defecto / (la raíz del usuario, que ya es /new)
 #     CON_PHP        1 para subir voluntariado.php cuando el hosting ejecute PHP
@@ -12,7 +12,7 @@ name: Desplegar /new
 
 on:
   push:
-    branches: [rediseno-2026]
+    branches: [main]
     paths-ignore: ['**.md', '.claude/**']
   workflow_dispatch:
     inputs:
