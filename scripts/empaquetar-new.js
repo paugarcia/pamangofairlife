@@ -41,11 +41,15 @@ escribir('assets/css/site.css', css);
 
 // Versión de CSS y JS según su contenido.
 const huella = (f) => crypto.createHash('sha1').update(leerDestino(f)).digest('hex').slice(0, 8);
+const version = (process.env.GITHUB_SHA || 'local').slice(0, 12);
 const versiones = { 'assets/css/site.css': huella('assets/css/site.css'), 'assets/js/site.js': huella('assets/js/site.js') };
 
 for (const pagina of paginas) {
   let html = leerDestino(pagina);
   for (const [f, v] of Object.entries(versiones)) html = html.split(`"${f}"`).join(`"${f}?v=${v}"`).split(`"/${f}"`).join(`"/${f}?v=${v}"`);
+  // Marca invisible con la versión (commit en GitHub Actions o «local»): la usa scripts/comprobar-despliegue.js
+  // para confirmar que el servidor sirve justo lo que se acaba de subir.
+  html = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta name="version" content="${version}">`);
   // La versión de prueba no debe aparecer en Google.
   if (!/name="robots"/.test(html)) {
     html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n  <meta name="viewport"');
