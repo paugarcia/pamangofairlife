@@ -156,3 +156,12 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Accesibilidad:** cabecera, pie y aviso de cookies con zonas táctiles de 44 px. Contraste AA comprobado en la portada y las ventanas, sin fallos. A 360 px no hay scroll horizontal y «Haz un donativo» queda por encima del aviso de cookies.
 - **Enlaces:** todos responden. LinkedIn devuelve 429 a los robots, lo normal. Se actualiza el enlace de Edge, que redirigía.
 - **Bloquea la publicación:** HTTPS (certificado de otro dominio), revisión de la política por la ONG, Ley 49/2002 (la web promete que «Hacienda te devuelve hasta el 80 %»), Registro de Asociaciones, código Bizum, el formulario sin PHP y el permiso para las fotos de menores (también en la portada).
+
+### 2026-12-10 · Despliegue automático de /new
+
+- **Encargo:** que la versión de prueba se publique sola, sin subir archivos a mano.
+- **Hecho:** workflow de GitHub Actions (`.github/workflows/desplegar-new.yml`). Con cada push a `rediseno-2026` empaqueta y sube por FTP solo lo que ha cambiado. También se puede lanzar a mano, con opción de simular. Las acciones están fijadas por commit y no puede haber dos despliegues a la vez.
+- **Credenciales:** el usuario creó en Nominalia un usuario FTP con acceso solo a `/new`. Su servidor, usuario y contraseña van en los *Secrets* del repositorio: cifrados, invisibles aunque el repositorio sea público y sin acceso desde PRs de otras personas.
+- **Por defecto:** FTPS con certificado verificado. Si Nominalia no admite FTPS o su certificado no coincide, se cambia con las variables `FTP_PROTOCOLO` y `FTP_SEGURIDAD`.
+- `voluntariado.php` ya no entra en el paquete mientras el hosting no ejecute PHP (variable `CON_PHP`). El registro de la subida (`.despliegue-estado.json`) queda bloqueado en el `.htaccess`.
+- **Pendiente:** crear los secrets, borrar a mano el `voluntariado.php` que quedó en `/new` (la acción no borra lo que no subió ella) y verificar el primer despliegue. La web definitiva no se despliega sola: necesitará otro usuario FTP.

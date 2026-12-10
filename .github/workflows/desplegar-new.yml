@@ -1,0 +1,71 @@
+# Despliega la versión de prueba en pamangofairlife.com/new/ por FTP.
+# Se lanza con cada push a rediseno-2026 que toque la web, o a mano desde la pestaña Actions.
+#
+# Credenciales (nunca en el código): Settings → Secrets and variables → Actions
+#   Secrets:    FTP_SERVIDOR, FTP_USUARIO, FTP_CONTRASENA  (usuario FTP con acceso solo a /new)
+#   Variables (opcionales):
+#     FTP_PROTOCOLO  ftps (por defecto) o ftp si Nominalia no admite FTPS
+#     FTP_SEGURIDAD  strict (por defecto) o loose si el certificado del FTP no es del dominio
+#     FTP_CARPETA    carpeta del servidor, terminada en /. Por defecto / (la raíz del usuario, que ya es /new)
+#     CON_PHP        1 para subir voluntariado.php cuando el hosting ejecute PHP
+name: Desplegar /new
+
+on:
+  push:
+    branches: [rediseno-2026]
+    paths-ignore: ['**.md', '.claude/**']
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo simular (no sube nada)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Nunca dos despliegues a la vez; si llega uno nuevo, espera al anterior.
+concurrency:
+  group: desplegar-new
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Comprobar que están los secrets
+        env:
+          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          USUARIO: ${{ secrets.FTP_USUARIO }}
+          CONTRASENA: ${{ secrets.FTP_CONTRASENA }}
+        run: |
+          if [ -z "$SERVIDOR" ] || [ -z "$USUARIO" ] || [ -z "$CONTRASENA" ]; then
+            echo "::error::Faltan los secrets FTP_SERVIDOR, FTP_USUARIO o FTP_CONTRASENA (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Empaquetar dist/new
+        env:
+          CON_PHP: ${{ vars.CON_PHP }}
+        run: node scripts/empaquetar-new.js
+
+      # Sube solo lo que ha cambiado desde el último despliegue (guarda un registro en el servidor).
+      - name: Subir por FTP
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CONTRASENA }}
+          protocol: ${{ vars.FTP_PROTOCOLO || 'ftps' }}
+          security: ${{ vars.FTP_SEGURIDAD || 'strict' }}
+          local-dir: ./dist/new/
+          server-dir: ${{ vars.FTP_CARPETA || '/' }}
+          state-name: .despliegue-estado.json
+          dry-run: ${{ inputs.prueba || false }}

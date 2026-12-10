@@ -36,6 +36,7 @@ La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que traba
 | `images/logo-240.png`, `logo-440.png` | Logo (cabecera/pie y «Quiénes somos»). |
 | `scripts/empaquetar-new.js` | Genera `dist/new/` para subir la versión de prueba. |
 | `dist/` | Salida generada. No se versiona. |
+| `.github/workflows/desplegar-new.yml` | Despliegue automático de `/new` por FTP. |
 | `.claude/launch.json` | Servidores locales: `web` (puerto 8080) y `paquete-new` (8081, sirve `dist/`). |
 
 **Restos de la web de 2021, que ya no se usan:** `assets/css/main.css`, `fontawesome-all.min.css`, `assets/js/` (todo salvo `site.js`), `assets/sass/`, `assets/webfonts/`, `assets/font/`, `images/fulls`, `images/thumbs`, `images/gambia`, `bg*.jpg`, `avatar.jpg`, `.htacces`, `README.txt` y `LICENSE.txt` (plantilla Strata). No los enlaces. Para borrarlos, pide confirmación.
@@ -76,7 +77,9 @@ Las imágenes se optimizan con PowerShell y `System.Drawing` (máx. 1400 px, JPE
 node scripts/empaquetar-new.js
 ```
 
-Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de subir, pruébalo con el servidor `paquete-new` en `http://localhost:8081/new/`. La subida a Nominalia (FTP o gestor de archivos) **la hace el usuario**, con sus credenciales. Al publicar la versión definitiva, hay que borrar `/new` del servidor.
+Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de subir, pruébalo con el servidor `paquete-new` en `http://localhost:8081/new/`. `voluntariado.php` solo entra con `CON_PHP=1`.
+
+**Despliegue automático:** `.github/workflows/desplegar-new.yml` empaqueta y sube `dist/new/` por FTP con cada push a `rediseno-2026` (o a mano desde Actions, con opción de simular). Usa un usuario FTP con acceso solo a `/new`. Sus credenciales están en los *Secrets* del repositorio (`FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_CONTRASENA`), que crea el usuario; nunca en el código ni en el chat. Las variables opcionales están explicadas en el propio workflow. La web definitiva (raíz) **no** se despliega sola: necesitará otro usuario FTP y una decisión del usuario. Al publicarla, hay que borrar `/new` del servidor.
 
 ## Hosting (Nominalia): limitaciones conocidas
 
