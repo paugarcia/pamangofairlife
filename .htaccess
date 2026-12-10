@@ -50,3 +50,12 @@ Options -Indexes
 </IfModule>
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
+# En Nominalia el AddType no basta: los .webp salían como «audio/unknown». Se fuerza con la cabecera.
+<IfModule mod_headers.c>
+  <FilesMatch "\.webp$">
+    Header set Content-Type "image/webp"
+  </FilesMatch>
+  <FilesMatch "\.webmanifest$">
+    Header set Content-Type "application/manifest+json"
+  </FilesMatch>
+</IfModule>
