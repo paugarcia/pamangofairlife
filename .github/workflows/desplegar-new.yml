@@ -69,3 +69,12 @@ jobs:
           server-dir: ${{ vars.FTP_CARPETA || '/' }}
           state-name: .despliegue-estado.json
           dry-run: ${{ inputs.prueba || false }}
+
+      # Pide /new al servidor y comprueba que sirve esta versión (marca <meta name="version">),
+      # que responden las páginas, la 404, las fotos .webp y que lo privado no está a la vista.
+      - name: Comprobar el despliegue
+        if: ${{ !inputs.prueba }}
+        env:
+          URL_NEW: ${{ vars.URL_NEW || 'http://pamangofairlife.com/new/' }}
+          CON_PHP: ${{ vars.CON_PHP }}
+        run: node scripts/comprobar-despliegue.js

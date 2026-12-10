@@ -37,6 +37,7 @@ La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que traba
 | `scripts/empaquetar-new.js` | Genera `dist/new/` para subir la versión de prueba. |
 | `dist/` | Salida generada. No se versiona. |
 | `.github/workflows/desplegar-new.yml` | Despliegue automático de `/new` por FTP. |
+| `scripts/comprobar-despliegue.js` | Tras desplegar, comprueba en el servidor que `/new` sirve la versión recién subida (`<meta name="version">`) y lo básico: páginas, 404, tipo de los `.webp` y archivos privados ocultos. A mano: `node scripts/comprobar-despliegue.js`. |
 | `.claude/launch.json` | Servidores locales: `web` (puerto 8080) y `paquete-new` (8081, sirve `dist/`). |
 
 **Restos de la web de 2021, que ya no se usan:** `assets/css/main.css`, `fontawesome-all.min.css`, `assets/js/` (todo salvo `site.js`), `assets/sass/`, `assets/webfonts/`, `assets/font/`, `images/fulls`, `images/thumbs`, `images/gambia`, `bg*.jpg`, `avatar.jpg`, `.htacces`, `README.txt` y `LICENSE.txt` (plantilla Strata). No los enlaces. Para borrarlos, pide confirmación.
