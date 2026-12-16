@@ -180,3 +180,9 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Encargo:** el usuario confirma el número de la ONG ya validado: **621178**. Ponerlo donde estaba marcado como pendiente.
 - **Hecho:** sale en «Quiénes somos» (compromiso «con las cuentas claras») y en la franja legal de la portada, junto al NIF, y en la inscripción registral del aviso legal.
 - **Pendiente:** la memoria anual sigue marcada en «Quiénes somos». En el aviso legal falta confirmar en qué registro está inscrita (Registro Nacional de Asociaciones o el de Cataluña); no se nombra para no inventarlo.
+
+### 2026-12-16 · Fuera la tipografía SignPainter
+
+- **Encargo:** una auditoría avisa de que `assets/font/` contenía SignPainter HouseScript (`.ttf`, `.woff`, `.woff2` y su `stylesheet.css`), una tipografía comercial de House Industries que no se puede redistribuir.
+- **Hecho:** se borra la carpeta `assets/font/` entera, un resto de la web de 2021. Ni el HTML, ni `site.css`, ni el empaquetador la enlazaban, así que la web no cambia. Se quita también de la lista de restos de AGENTS.md.
+- **Pendiente:** los archivos siguen en el historial de git (commit inicial) y el repositorio es público. Quitarlos de ahí obliga a reescribir el historial de `main` y forzar el push; está por decidir.
