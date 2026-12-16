@@ -59,7 +59,7 @@ Lo que todavía no sabemos se queda marcado en amarillo en la propia página. Aq
 
 - Pasar de `/new` a la raíz, con HTTPS y un formulario de voluntariado que llegue a su destino.
 - Las últimas publicaciones de Instagram en «Desde el terreno».
-- Completar los datos que faltan: Bizum, registro y fotos con permiso.
+- Completar los datos que faltan: Bizum, memoria anual y fotos con permiso.
 
 ---
 
