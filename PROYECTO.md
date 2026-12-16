@@ -186,3 +186,9 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Encargo:** una auditoría avisa de que `assets/font/` contenía SignPainter HouseScript (`.ttf`, `.woff`, `.woff2` y su `stylesheet.css`), una tipografía comercial de House Industries que no se puede redistribuir.
 - **Hecho:** se borra la carpeta `assets/font/` entera, un resto de la web de 2021. Ni el HTML, ni `site.css`, ni el empaquetador la enlazaban, así que la web no cambia. Se quita también de la lista de restos de AGENTS.md.
 - **Pendiente:** los archivos siguen en el historial de git (commit inicial) y el repositorio es público. Quitarlos de ahí obliga a reescribir el historial de `main` y forzar el push; está por decidir.
+
+### 2026-12-16 · Repository work in English
+
+- **Request:** commits, PRs and documentation should be written in English from now on.
+- **Done:** `AGENTS.md` now separates the two languages: the website stays in Spanish; commit messages, branch names, PR titles and descriptions, code comments and new documentation (including new entries in this file) are in English. The titles and descriptions of open PRs 5 and 6 were translated.
+- **Pending:** existing documentation (`AGENTS.md`, earlier entries in this file) and past commit messages stay in Spanish unless a translation is requested.
