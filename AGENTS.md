@@ -90,7 +90,7 @@ Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de su
 
 ## Pendientes de la ONG (no los rellenes tú)
 
-Código Bizum ONG · si están acogidos a la Ley 49/2002 (condiciona el modal «Cómo desgravar») · nº del Registro de Asociaciones, CIF y memoria · cómo se cobra la cuota de socio · permiso para fotos de menores y pacientes · estado de los huertos · 10 u 11 proyectos de agua · qué es KAG. La lista viva está en PROYECTO.md y en la página, en las marcas amarillas.
+Código Bizum ONG · si están acogidos a la Ley 49/2002 (condiciona el modal «Cómo desgravar») · memoria anual y en qué registro está el nº 621178 (nacional o de Cataluña) · cómo se cobra la cuota de socio · permiso para fotos de menores y pacientes · estado de los huertos · 10 u 11 proyectos de agua · qué es KAG. La lista viva está en PROYECTO.md y en la página, en las marcas amarillas.
 
 ## Siguiente versión (acordado)
 

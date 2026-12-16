@@ -174,3 +174,9 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Encargo:** verificar que cada despliegue actualiza de verdad `/new`.
 - **Hecho:** el empaquetador pone en cada página una marca invisible `<meta name="version">` con el commit. Después de subir, el workflow ejecuta `scripts/comprobar-despliegue.js`. El script pide `/new` al servidor y comprueba que sirve esa versión (con 5 intentos, por si tarda), que responden la portada, el CSS y el JS versionados, los textos legales, la 404 propia y las imágenes (`.webp` como `image/webp`), y que el registro de la subida, el `.htaccess` y `voluntariado.php` no están a la vista. Si algo falla, la ejecución sale en rojo. No hizo falta cambiar ningún título visible para probarlo.
 - **Probado en local contra el servidor:** 14 de 15 bien. El único fallo es el tipo de los `.webp`, que corrige el `.htaccess` de esta misma PR. Con una versión falsa, detecta que la portada no está actualizada.
+
+### 2026-12-16 · Nº del Registro de Asociaciones
+
+- **Encargo:** el usuario confirma el número de la ONG ya validado: **621178**. Ponerlo donde estaba marcado como pendiente.
+- **Hecho:** sale en «Quiénes somos» (compromiso «con las cuentas claras») y en la franja legal de la portada, junto al NIF, y en la inscripción registral del aviso legal.
+- **Pendiente:** la memoria anual sigue marcada en «Quiénes somos». En el aviso legal falta confirmar en qué registro está inscrita (Registro Nacional de Asociaciones o el de Cataluña); no se nombra para no inventarlo.
