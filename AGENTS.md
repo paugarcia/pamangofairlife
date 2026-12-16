@@ -6,7 +6,8 @@ Guía para cualquier agente (o persona) que trabaje en esta web. Léela entera a
 
 La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que trabaja en Gambia desde 2020 (agua, salud y el Pamango Early Learning Center). La portada tiene un objetivo: que quien llega entienda qué hace la ONG y **done o colabore**. Cada cambio se juzga por si ayuda a eso.
 
-- Idioma de la web y de los commits: **español**.
+- Idioma de la web (textos, `alt`, mensajes de la interfaz y páginas legales): **español**.
+- Idioma del trabajo en el repositorio: **inglés**. Mensajes de commit, nombres de rama, títulos y descripciones de PR, comentarios del código y documentación nueva, incluidas las entradas nuevas de PROYECTO.md. Lo ya escrito en español no se traduce salvo que se pida.
 - El registro de decisiones vive en [PROYECTO.md](PROYECTO.md). Añade una entrada fechada por cada cambio relevante: qué se pidió, qué se hizo, qué se verificó y qué queda pendiente.
 
 ## Reglas que no se negocian

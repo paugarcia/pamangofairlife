@@ -180,3 +180,9 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Encargo:** el usuario confirma el número de la ONG ya validado: **621178**. Ponerlo donde estaba marcado como pendiente.
 - **Hecho:** sale en «Quiénes somos» (compromiso «con las cuentas claras») y en la franja legal de la portada, junto al NIF, y en la inscripción registral del aviso legal.
 - **Pendiente:** la memoria anual sigue marcada en «Quiénes somos». En el aviso legal falta confirmar en qué registro está inscrita (Registro Nacional de Asociaciones o el de Cataluña); no se nombra para no inventarlo.
+
+### 2026-12-16 · Repository work in English
+
+- **Request:** commits, PRs and documentation should be written in English from now on.
+- **Done:** `AGENTS.md` now separates the two languages: the website stays in Spanish; commit messages, branch names, PR titles and descriptions, code comments and new documentation (including new entries in this file) are in English. The titles and descriptions of open PRs 5 and 6 were translated.
+- **Pending:** existing documentation (`AGENTS.md`, earlier entries in this file) and past commit messages stay in Spanish unless a translation is requested.
