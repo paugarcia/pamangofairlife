@@ -1,100 +1,121 @@
 # AGENTS.md · Pamango Fair Life
 
-Guía para cualquier agente (o persona) que trabaje en esta web. Léela entera antes de cambiar nada.
+Operating guide for anyone, human or AI agent, working on this website. Read it in full before making changes.
 
-## Qué es
+## Overview
 
-La web de **Pamango Fair Life**, una ONG española sin ánimo de lucro que trabaja en Gambia desde 2020 (agua, salud y el Pamango Early Learning Center). La portada tiene un objetivo: que quien llega entienda qué hace la ONG y **done o colabore**. Cada cambio se juzga por si ayuda a eso.
+This is the website of **Pamango Fair Life**, a Spanish non-profit working in The Gambia since 2020 on water, health and the Pamango Early Learning Center. The home page has one goal: visitors should understand what the organisation does and **donate or get involved**. Every change is judged against that goal.
 
-- Idioma de la web (textos, `alt`, mensajes de la interfaz y páginas legales): **español**.
-- Idioma del trabajo en el repositorio: **inglés**. Mensajes de commit, nombres de rama, títulos y descripciones de PR, comentarios del código y documentación nueva, incluidas las entradas nuevas de PROYECTO.md. Lo ya escrito en español no se traduce salvo que se pida.
-- El registro de decisiones vive en [PROYECTO.md](PROYECTO.md). Añade una entrada fechada por cada cambio relevante: qué se pidió, qué se hizo, qué se verificó y qué queda pendiente.
+**Languages**
 
-## Reglas que no se negocian
+- **Website: Spanish.** All visible copy, `alt` text, interface messages and legal pages.
+- **Repository: English.** Commit messages, branch names, PR titles and descriptions, code comments and new documentation, including new entries in [PROYECTO.md](PROYECTO.md). Existing Spanish text (earlier PROYECTO.md entries, identifiers such as `--pizarra` or `cargarAnalitica`, file names) stays as it is unless a translation is requested.
 
-1. **No inventes datos.** Ni cifras, ni fechas, ni nombres, ni importes, ni datos registrales. Lo que falte se marca en la página con `<mark class="pendiente">Pendiente: …</mark>` (franjas amarillas) y se anota en PROYECTO.md. Las fuentes válidas son la ONG, sus posts de Instagram y lo que el usuario confirme.
-2. **Fotos de menores y pacientes:** el permiso de la ONG para publicarlas está pendiente. No añadas fotos nuevas de personas sin confirmación.
-3. **Nada de credenciales en el repositorio** (FTP, tokens de Meta, SMTP). Van en archivos de configuración del servidor, nunca en el código ni en el chat.
-4. **Privacidad:** Google Tag Manager no se carga hasta que la persona acepta (`cargarAnalitica` en `site.js`), con Consent Mode v2 y todo denegado por defecto. No añadas scripts de terceros (widgets, embeds, píxeles) sin actualizar la política de privacidad y pasar por el aviso de cookies.
-5. **No hagas commit ni subas al servidor sin que el usuario lo pida.**
+**Project state lives in [PROYECTO.md](PROYECTO.md), not here.** Hosting limitations, items pending from the organisation and agreed next steps are recorded there; read it before starting a task. Add a dated entry for every significant change: what was requested, what was done, what was verified and what is still pending. This file holds only rules and conventions.
 
-## Estructura
+## Hard rules
 
-| Ruta | Qué es |
+1. **Never invent data.** No figures, dates, names, amounts or registration details. Mark anything missing on the page with `<mark class="pendiente">Pendiente: …</mark>` (shown as yellow stripes) and record it in PROYECTO.md. Valid sources are the organisation itself, its Instagram posts and what the user confirms.
+2. **Photos of people:** do not add new photos of people, especially minors or patients, without the user's confirmation that the organisation has permission to publish them.
+3. **No credentials in the repository** (FTP, Meta tokens, SMTP). They belong in server configuration or repository secrets, never in code or in chat.
+4. **Privacy first.** Google Tag Manager only loads after the visitor accepts (`cargarAnalitica` in `site.js`), with Consent Mode v2 and everything denied by default. Do not add third-party scripts (widgets, embeds, pixels) without updating the privacy policy and routing them through the cookie banner.
+5. **No commits, pushes or uploads unless the user asks.** Merging into `main` deploys automatically (see [Workflow](#workflow)).
+
+## Commands
+
+Requires PHP 7.4+ (local setup: Laragon at `C:/laragon/bin/php/7.4.11/`) and Node.js.
+
+| Task | Command |
 | --- | --- |
-| `index.html` | La portada: única página de contenido. Incluye los modales (donar, desgravar, voluntariado, legal). |
-| `politica.html`, `aviso-legal.html`, `cookies.html` | Textos legales dentro de `#texto-legal`. La política y la de cookies son borradores de 2026 pendientes de aprobar; el aviso legal es el de 2021 con añadidos. Se abren en modal desde la portada; sin JS funcionan como página. |
-| `404.html` | Página de error con rutas absolutas (`/…`); el empaquetador las cambia a `/new/…`. |
-| `.htaccess` | 404, cabeceras, compresión y caché. La redirección a HTTPS y HSTS están comentadas hasta que funcione el certificado. |
-| `robots.txt`, `sitemap.xml` | Solo para la raíz de la web definitiva. |
-| `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `images/iconos/` | Iconos. |
-| `assets/css/site.css` | Todo el CSS. Tokens al principio. |
-| `assets/js/site.js` | Todo el JS, sin dependencias: modales apilados, menú móvil, calculadora, copiar IBAN, legales en modal, cookies y formulario. |
-| `voluntariado.php` | Envío del formulario con `mail()`. **No funciona en el hosting actual** (ver «Hosting»). |
-| `images/2026/` | Fotos de la expedición de 2026. Las versiones `-520`, `-720`, `-800`, `-280` y `-cuadrada` son derivadas para `srcset` y para la tira del pie. Cada `.jpg` tiene su `.webp`, servido con `<picture>`. |
-| `images/compartir.jpg` | Imagen de 1200×630 para Open Graph. |
-| `scripts/generar-imagenes.php` | Regenera los `.webp`, `aula-4-720`, `compartir.jpg` y los iconos (`C:/laragon/bin/php/7.4.11/php.exe scripts/generar-imagenes.php`). |
-| `images/logo-240.png`, `logo-440.png` | Logo (cabecera/pie y «Quiénes somos»). |
-| `scripts/empaquetar-new.js` | Genera `dist/new/` para subir la versión de prueba. |
-| `dist/` | Salida generada. No se versiona. |
-| `.github/workflows/desplegar-new.yml` | Despliegue automático de `/new` por FTP. |
-| `scripts/comprobar-despliegue.js` | Tras desplegar, comprueba en el servidor que `/new` sirve la versión recién subida (`<meta name="version">`) y lo básico: páginas, 404, tipo de los `.webp` y archivos privados ocultos. A mano: `node scripts/comprobar-despliegue.js`. |
-| `.claude/launch.json` | Servidores locales: `web` (puerto 8080) y `paquete-new` (8081, sirve `dist/`). |
+| Serve locally at `http://localhost:8080/` | `C:/laragon/bin/php/7.4.11/php.exe -S 127.0.0.1:8080 -t .` (or the `web` config in `.claude/launch.json`) |
+| Build the `/new` package into `dist/new/` | `node scripts/empaquetar-new.js` (add `CON_PHP=1` to include `voluntariado.php`) |
+| Preview the package at `http://localhost:8081/new/` | `paquete-new` config in `.claude/launch.json` |
+| Regenerate `.webp` files, `aula-4-720`, `compartir.jpg` and icons | `C:/laragon/bin/php/7.4.11/php.exe scripts/generar-imagenes.php` |
+| Check the live `/new` deployment | `node scripts/comprobar-despliegue.js` |
 
-**Restos de la web de 2021, que ya no se usan:** `assets/css/main.css`, `fontawesome-all.min.css`, `assets/js/` (todo salvo `site.js`), `assets/sass/`, `assets/webfonts/`, `images/fulls`, `images/thumbs`, `images/gambia`, `bg*.jpg`, `avatar.jpg`, `.htacces`, `README.txt` y `LICENSE.txt` (plantilla Strata). No los enlaces. Para borrarlos, pide confirmación.
+To see the cookie banner as a new visitor, delete `localStorage['pfl-cookies']`. After changing CSS or JS, hard-reload to bypass the cache.
 
-## Diseño
+## Project structure
 
-La identidad sale de las fotos del Early Learning Center. Respétala; no la cambies por un estilo genérico.
+| Path | Purpose |
+| --- | --- |
+| `index.html` | The home page and the only content page. Contains the modals (donate, tax relief, volunteering, legal). |
+| `politica.html`, `aviso-legal.html`, `cookies.html` | Legal texts inside `#texto-legal`. They open in a modal from the home page and work as standalone pages without JS. |
+| `404.html` | Error page with absolute paths (`/…`); the packager rewrites them to `/new/…`. |
+| `.htaccess` | 404 handling, headers, compression and caching. |
+| `robots.txt`, `sitemap.xml` | Only for the root of the final site. |
+| `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `images/iconos/` | Icons. |
+| `assets/css/site.css` | All CSS. Design tokens at the top. |
+| `assets/js/site.js` | All JS, no dependencies: stacked modals, mobile menu, calculator, copy IBAN, legal modals, cookies and the form. |
+| `voluntariado.php` | Sends the volunteering form with `mail()`. Needs PHP on the server, so the packager leaves it out unless `CON_PHP=1`. |
+| `images/2026/` | Photos from the 2026 expedition. The `-520`, `-720`, `-800`, `-280` and `-cuadrada` variants are derivatives for `srcset` and the footer strip. Every `.jpg` has a `.webp` served through `<picture>`. |
+| `images/compartir.jpg` | 1200×630 Open Graph image. |
+| `images/logo-240.png`, `logo-440.png` | Logo (header/footer and «Quiénes somos»). |
+| `scripts/generar-imagenes.php` | Image and icon generator (see [Commands](#commands)). |
+| `scripts/empaquetar-new.js` | Builds `dist/new/` with only the files the site uses, plus `noindex`. |
+| `scripts/comprobar-despliegue.js` | Verifies that `/new` serves the version just uploaded (`<meta name="version">`) and the basics: pages, 404, `.webp` content type and hidden private files. |
+| `.github/workflows/desplegar-new.yml` | Automatic FTP deployment of `/new`. |
+| `.claude/launch.json` | Local servers: `web` (port 8080) and `paquete-new` (port 8081, serves `dist/`). |
+| `dist/` | Generated output. Not versioned. |
 
-- **Colores** (tokens en `:root`): `--pizarra #12302C` (texto y fondos oscuros), `--pizarra-2 #1C443E` (pie), `--uniforme #E8701A` (acción principal), `--uniforme-oscuro #B4520B` (texto naranja sobre claro, AA), `--pupitre #2FBF9E`, `--pupitre-claro #E3F6F0`, `--mango #F5B428`, `--escudo #C2381F`, `--gris #4A5E5A`. Fondo cálido de «Quiénes somos»: `#FFF6E2`.
-- **Tipografía:** Zilla Slab para titulares y frases destacadas, Atkinson Hyperlegible para el texto. Escala 1,25 sobre 18 px (`--t-sm` … `--t-xxl`). Sin mayúsculas sostenidas en etiquetas.
-- **Elemento memorable:** el *diario de obra* numerado (5 pasos de la construcción). La numeración solo se usa aquí, porque es una secuencia real.
-- **Orillas:** los bloques de color se unen con un borde ondulado irregular, como el río Gambia (máscara SVG en `::before`/`::after`; tres trazos distintos).
-- **Movimiento:** solo como respuesta a acciones (abrir modales, menú). Respeta `prefers-reduced-motion`.
-- **Textos:** voz cercana, verbos claros y botones que dicen lo que hacen («Haz un donativo», «Copiar IBAN»). Frases en minúscula salvo la inicial.
+**Legacy files from the 2021 site, no longer used:** `assets/css/main.css`, `fontawesome-all.min.css`, everything in `assets/js/` except `site.js`, `assets/sass/`, `assets/webfonts/`, `images/fulls`, `images/thumbs`, `images/gambia`, `bg*.jpg`, `avatar.jpg`, `.htacces`, `README.txt` and `LICENSE.txt` (Strata template). Do not link to them. Ask for confirmation before deleting them.
 
-## Mínimos de calidad (comprueba siempre)
+## Workflow
 
-- Móvil 375 px, tablet 1024 px y escritorio 1366 px, **sin scroll horizontal**.
-- En móvil, «Haz un donativo» visible sin hacer scroll, incluso con el aviso de cookies.
-- Zonas táctiles de al menos 44 px. Foco visible con teclado. Contraste AA.
-- Modales: Escape y el clic fuera cierran **solo el de arriba** (pila en `site.js`).
-- Las imágenes llevan `width`/`height`, `alt` descriptivo y `loading="lazy"` salvo en la portada. Para fotos grandes en tamaño pequeño, crea una versión reducida y usa `srcset`.
-- Consola sin errores.
+- Branch off `main`, using short English names (`fix-cookie-banner`). Open a PR into `main`.
+- Commit messages and PRs in English (see [Commits](#commits)).
+- **Merging into `main` deploys `/new` automatically** (`.github/workflows/desplegar-new.yml`; details in its comments).
+- **Never deploy the production site (root)** without an explicit decision by the user.
+- Do not upload server-side code (`.php`) unless the user confirms the hosting runs it.
 
-## Trabajar en local
+### Commits
 
-```powershell
-C:/laragon/bin/php/7.4.11/php.exe -S 127.0.0.1:8080 -t .
+Messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```
+<type>(<optional scope>): <description>
+
+[optional body]
+
+[optional footer(s)]
 ```
 
-O desde la app, con la configuración `web` de `.claude/launch.json`. Abre `http://localhost:8080/`. Para ver el aviso de cookies como un visitante nuevo, borra `localStorage['pfl-cookies']`. Tras cambiar CSS o JS, recarga sin caché.
+- **Types:** `feat` (new feature or content), `fix` (bug fix), `docs` (documentation only, including PROYECTO.md and AGENTS.md), `style` (formatting with no behaviour change), `refactor`, `perf`, `build` (packager and image scripts), `ci` (workflows), `chore` (maintenance, removing unused files).
+- **Scope** (optional) names the area touched: `home`, `donate`, `volunteer`, `legal`, `cookies`, `images`, `deploy`.
+- **Description:** imperative mood, lowercase start, no trailing period, at most about 72 characters. Example: `fix(cookies): keep the donate button visible above the banner`.
+- **Body:** explains *why*, when it is not obvious. Wrap at 72 characters.
+- **Breaking changes:** add `!` after the type or scope and a `BREAKING CHANGE:` footer (for example, changing URLs or removing a page).
 
-Las imágenes se optimizan con PowerShell y `System.Drawing` (máx. 1400 px, JPEG calidad 72-74). Usa `[double]` en las escalas para evitar tamaños 0×0. Después, ejecuta `scripts/generar-imagenes.php` para crear el `.webp` y envuelve la foto en `<picture>`.
+**Commit in coherent steps, not all at once.** Never put every changed file into a single commit. Split the work into logical phases, each one a self-contained commit that leaves the site working:
 
-## Publicar la versión de prueba (/new)
+- One concern per commit: a feature, a fix, a refactor or a docs update. Do not mix unrelated changes.
+- Typical order: preparation (`refactor`, assets, `build`) → the change itself (`feat`/`fix`) → documentation (`docs`, including the PROYECTO.md entry).
+- Generated assets (`.webp`, resized images) go in the same commit as the change that needs them, or in their own `chore(images)` commit just before it.
+- Stage files explicitly (`git add <path>`), not with `git add -A` or `git add .`, and review `git diff --staged` before each commit.
+- If a commit message needs "and" to describe two unrelated things, split it.
 
-```powershell
-node scripts/empaquetar-new.js
-```
+## Design system
 
-Genera `dist/new/` con solo los archivos que usa la web y `noindex`. Antes de subir, pruébalo con el servidor `paquete-new` en `http://localhost:8081/new/`. `voluntariado.php` solo entra con `CON_PHP=1`.
+The visual identity comes from photos of the Early Learning Center. Keep it; do not replace it with a generic style.
 
-**Despliegue automático:** `.github/workflows/desplegar-new.yml` empaqueta y sube `dist/new/` por FTP con cada push a `main`, es decir, al fusionar una PR (o a mano desde Actions, con opción de simular). Va por FTP sin cifrar (`FTP_PROTOCOLO=ftp`) porque Nominalia no admite FTPS. Usa un usuario FTP con acceso solo a `/new`. Sus credenciales están en los *Secrets* del repositorio (`FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_CONTRASENA`), que crea el usuario; nunca en el código ni en el chat. Las variables opcionales están explicadas en el propio workflow. La web definitiva (raíz) **no** se despliega sola: necesitará otro usuario FTP y una decisión del usuario. Al publicarla, hay que borrar `/new` del servidor.
+- **Colours** (tokens in `:root`): `--pizarra #12302C` (text and dark backgrounds), `--pizarra-2 #1C443E` (footer), `--uniforme #E8701A` (primary action), `--uniforme-oscuro #B4520B` (orange text on light backgrounds, AA), `--pupitre #2FBF9E`, `--pupitre-claro #E3F6F0`, `--mango #F5B428`, `--escudo #C2381F`, `--gris #4A5E5A`. Warm background of «Quiénes somos»: `#FFF6E2`.
+- **Typography:** Zilla Slab for headings and pull quotes, Atkinson Hyperlegible for body text. 1.25 scale on an 18 px base (`--t-sm` … `--t-xxl`). No all-caps labels.
+- **Signature element:** the numbered *diario de obra* (five construction steps). Numbering is used only here, because it is a real sequence.
+- **Riverbanks:** colour blocks meet along an irregular wavy edge, like the Gambia River (SVG mask in `::before`/`::after`; three different strokes).
+- **Motion:** only in response to user actions (opening modals, the menu). Respect `prefers-reduced-motion`.
+- **Copy:** warm, direct voice; clear verbs; buttons that say what they do («Haz un donativo», «Copiar IBAN»). Sentence case.
 
-## Hosting (Nominalia): limitaciones conocidas
+**Images:** optimise with PowerShell and `System.Drawing` (max 1400 px, JPEG quality 72–74; use `[double]` for scale factors to avoid 0×0 output). Then run `scripts/generar-imagenes.php` to create the `.webp` and wrap the photo in `<picture>`.
 
-- **No ejecuta PHP:** los `.php` se sirven como texto y el POST devuelve 403. El formulario de voluntariado muestra el mensaje de respaldo con el email de info@. Pendiente de decidir entre activar PHP en el plan, un formulario que abra el email o un servicio externo (esta última opción obliga a actualizar la política de privacidad). No subas `voluntariado.php` mientras tanto.
-- **HTTPS roto:** el certificado es de otro dominio. Hay que activar el SSL gratuito en el panel y, después, redirigir http → https.
-- **Correo:** el envío por SMTP de Nominalia está aplazado por decisión del usuario.
+## Definition of done
 
-## Pendientes de la ONG (no los rellenes tú)
+Check every item before considering a change finished:
 
-Código Bizum ONG · si están acogidos a la Ley 49/2002 (condiciona el modal «Cómo desgravar») · memoria anual y en qué registro está el nº 621178 (nacional o de Cataluña) · cómo se cobra la cuota de socio · permiso para fotos de menores y pacientes · estado de los huertos · 10 u 11 proyectos de agua · qué es KAG. La lista viva está en PROYECTO.md y en la página, en las marcas amarillas.
-
-## Siguiente versión (acordado)
-
-- «Desde el terreno» con las 5 últimas publicaciones de Instagram: `instagram.php` con la API oficial (cuenta profesional y token de Meta), caché de miniaturas en el servidor y respaldo con las fotos fijas. Requiere que el hosting ejecute PHP.
-- Servir las tipografías desde el propio dominio (rendimiento y RGPD).
-- Revisar los textos legales: son una plantilla de empresa de 2021 y no mencionan el formulario, Analytics ni las cookies.
+- [ ] Mobile 375 px, tablet 1024 px and desktop 1366 px, **with no horizontal scroll**.
+- [ ] On mobile, «Haz un donativo» is visible without scrolling, even with the cookie banner open.
+- [ ] Touch targets of at least 44 px, visible keyboard focus, AA contrast.
+- [ ] Modals: Escape and clicking outside close **only the topmost one** (stack in `site.js`).
+- [ ] Images have `width`/`height`, a descriptive Spanish `alt` and `loading="lazy"` (except above the fold). Large photos shown small get a reduced version and `srcset`.
+- [ ] No console errors.
+- [ ] If the change affects what is deployed: package it and check `http://localhost:8081/new/`.
+- [ ] A dated entry in PROYECTO.md.
