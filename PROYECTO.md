@@ -192,3 +192,16 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Request:** commits, PRs and documentation should be written in English from now on.
 - **Done:** `AGENTS.md` now separates the two languages: the website stays in Spanish; commit messages, branch names, PR titles and descriptions, code comments and new documentation (including new entries in this file) are in English. The titles and descriptions of open PRs 5 and 6 were translated.
 - **Pending:** existing documentation (`AGENTS.md`, earlier entries in this file) and past commit messages stay in Spanish unless a translation is requested.
+
+### 2026-12-16 · AGENTS.md in English, rules only
+
+- **Request:** make `AGENTS.md` more professional, translate it to English and keep only rules for agents; project state goes out.
+- **Done:** `AGENTS.md` rewritten in English and reorganised: Overview, Hard rules, Commands (new table with every script), Project structure, Workflow (branches, PRs, automatic deployment on merge), Design system and a Definition of done checklist. Spanish stays only in identifiers and website copy.
+- **Commit rules (user's decision):** messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) with the types and scopes listed in `AGENTS.md`. Agents must not bundle every changed file into one commit: work is committed in coherent phases, one concern per commit, staging files explicitly.
+- **Moved out of AGENTS.md** (it was project state; recorded here so nothing is lost):
+  - Hosting (Nominalia): it does not run PHP (`.php` served as text, POST returns 403). Options still open: enable PHP on the plan, a form that opens the email client, or an external service (requires updating the privacy policy). The HTTPS certificate belongs to another domain: enable the free SSL in the panel, then uncomment the http → https redirect and HSTS in `.htaccess`. SMTP sending is postponed by the user's decision. FTPS is not supported, so the deployment uses plain FTP.
+  - Legal texts: the privacy and cookie policies are 2026 drafts awaiting approval; the legal notice is the 2021 text with additions. They need a full review (2021 company template; no mention of the form, Analytics or cookies).
+  - Production site: deploying the root needs a separate FTP user and a decision by the user; once live, delete `/new` from the server.
+  - Pending from the organisation: Bizum ONG code, Ley 49/2002, annual report and which register holds no. 621178, membership fee collection, permission for photos of minors and patients, status of the gardens, 10 or 11 water projects, what KAG is.
+  - Agreed next version: «Desde el terreno» with the five latest Instagram posts (`instagram.php`, official API, thumbnail cache, static fallback; needs PHP) and self-hosted fonts.
+- **Pending:** the legacy 2021 files listed in `AGENTS.md` could be deleted in a separate PR (needs confirmation). Earlier commits do not follow Conventional Commits; history is not rewritten.
