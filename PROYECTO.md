@@ -180,3 +180,10 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
 - **Encargo:** el usuario confirma el número de la ONG ya validado: **621178**. Ponerlo donde estaba marcado como pendiente.
 - **Hecho:** sale en «Quiénes somos» (compromiso «con las cuentas claras») y en la franja legal de la portada, junto al NIF, y en la inscripción registral del aviso legal.
 - **Pendiente:** la memoria anual sigue marcada en «Quiénes somos». En el aviso legal falta confirmar en qué registro está inscrita (Registro Nacional de Asociaciones o el de Cataluña); no se nombra para no inventarlo.
+
+### 2026-12-16 · Los despliegues automáticos no llegan a /new
+
+- **Síntoma:** tras fusionar la PR 4, la comprobación sale en rojo: `/new` no lleva la marca de versión y los `.webp` siguen como `audio/unknown`.
+- **Diagnóstico:** los archivos que sirve `http://pamangofairlife.com/new/` tienen fecha del 10/12 a las 15:14 GMT, anterior al primer despliegue de Actions (15:20). Es decir, ningún despliegue automático ha llegado nunca a la carpeta que sirve la web: lo que se verificó el 10/12 era una subida a mano. Ni la carpeta por defecto del usuario FTP (`/`) ni `/public_html/new/` (variable `FTP_CARPETA`, puesta el 10/12) son la `/new` pública.
+- **Hecho:** se borra `FTP_CARPETA` y se relanza a mano: sube 64 archivos a `/` y la comprobación vuelve a fallar igual.
+- **Pendiente:** mirar en el gestor de archivos de Nominalia a qué carpeta corresponde la raíz del usuario FTP de Actions y en qué carpeta está la `/new` que sirve la web. Después, poner esa ruta en `FTP_CARPETA` (o cambiar la carpeta del usuario FTP) y borrar las copias sueltas que han dejado los despliegues.
