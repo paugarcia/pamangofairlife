@@ -205,3 +205,11 @@ Tras cada fase, anota el encargo que diste, las propuestas que recibiste, qué v
   - Pending from the organisation: Bizum ONG code, Ley 49/2002, annual report and which register holds no. 621178, membership fee collection, permission for photos of minors and patients, status of the gardens, 10 or 11 water projects, what KAG is.
   - Agreed next version: «Desde el terreno» with the five latest Instagram posts (`instagram.php`, official API, thumbnail cache, static fallback; needs PHP) and self-hosted fonts.
 - **Pending:** the legacy 2021 files listed in `AGENTS.md` could be deleted in a separate PR (needs confirmation). Earlier commits do not follow Conventional Commits; history is not rewritten.
+
+### 2026-12-18 · «Pamango en las redes» section on the home page
+
+- **Request:** a home page section with quick links to the organisation's social networks, built on a local branch for review.
+- **Done:** new section between the hero and «Cómo levantamos la escuela», on the same warm background as «Quiénes somos» (position and colour chosen by the user), with three large links (Instagram, Facebook, LinkedIn) and inline SVG icons in each network's brand colour (only the icons, so orange stays for donating): no third-party scripts, so cookies and the privacy policy do not change. It absorbs the «Desde el terreno» strip: the same five photos move out of the footer, which keeps its text links. The planned «latest Instagram posts» now belongs in this section.
+- **Verified locally:** 375, 1024 and 1366 px without horizontal scroll, 85 px touch targets, donate button visible on mobile with the cookie banner open, no console errors. The `/new` package builds with the five photos (not browsed on port 8081).
+- **Copy:** intro line and design approved by the user.
+- **Pending:** merging the PR, which deploys `/new`.
