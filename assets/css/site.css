@@ -323,6 +323,40 @@ mark.pendiente {
 
 @media (max-width: 860px) { .vias { grid-template-columns: 1fr; gap: 2.5rem; } .via::after { display: none !important; } }
 
+/* Social networks: photo strip plus one large link per network.
+   Brand colours only in the icons: easy to recognise without competing with donating. */
+.redes { padding: clamp(3rem, 7vw, 6rem) 0; background: #FFF6E2; }
+.redes__intro { font-size: var(--t-md); line-height: 1.5; color: var(--gris); }
+.redes ul { list-style: none; margin: 0; padding: 0; }
+.redes .redes__fotos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-top: 2rem; }
+.redes__fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.redes__fotos li:nth-child(odd) img { border-bottom: 5px solid var(--uniforme); }
+.redes__fotos li:nth-child(even) img { border-bottom: 5px solid var(--pupitre); }
+.redes .redes__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.red {
+  display: flex; align-items: center; gap: 1rem; height: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--blanco); color: var(--pizarra);
+  border: 2px solid var(--pizarra); border-radius: 12px;
+  text-decoration: none; line-height: 1.3;
+  transition: background-color .15s, border-color .15s;
+}
+.red:hover { background: var(--mango); color: var(--pizarra); }
+.red:focus-visible { outline-color: var(--pizarra); border-radius: 12px; }
+.red__icono { flex: none; width: 3rem; height: 3rem; padding: 0.6rem; border-radius: 10px; color: var(--blanco); fill: currentColor; }
+.red--instagram .red__icono { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF); }
+.red--facebook .red__icono { background: #1877F2; }
+.red--linkedin .red__icono { background: #0A66C2; }
+.red__texto { display: flex; flex-direction: column; min-width: 0; }
+.red__texto strong { font-family: var(--display); font-size: var(--t-md); }
+.red__texto span { font-size: 1rem; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .redes .redes__fotos { grid-template-columns: repeat(5, 9rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+  .redes__fotos li { scroll-snap-align: start; }
+}
+@media (max-width: 760px) { .redes .redes__lista { grid-template-columns: 1fr; gap: 0.75rem; } }
+
 /* Pie ----------------------------------------------------------------- */
 .pie { padding: clamp(3rem, 6vw, 4.5rem) 0 1.5rem; font-size: var(--t-sm); background: var(--pizarra-2); color: #CFE0DC; }
 .pie a { color: var(--blanco); }
@@ -330,21 +364,10 @@ mark.pendiente {
 .pie ul { list-style: none; margin: 0; padding: 0; }
 .pie h2 { font-size: var(--t-base); color: var(--blanco); margin: 0 0 0.5rem; }
 
-/* Desde el terreno: tira de fotos que cierra la página con caras y lugar */
-.pie__terreno-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
-.pie__terreno h2 { font-size: var(--t-lg); margin: 0; }
-.pie__terreno-cabecera a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration-color: var(--uniforme); }
-.pie__fotos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
-.pie__fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.pie__fotos li:nth-child(odd) img { border-bottom: 5px solid var(--uniforme); }
-.pie__fotos li:nth-child(even) img { border-bottom: 5px solid var(--pupitre); }
-
 /* Tres columnas: quiénes somos en una frase, la web, contacto */
 .pie__columnas {
   display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 2.5rem);
-  border-top: 1px solid rgba(255,255,255,.14);
 }
 .pie__marca p:not(.pie__nombre) { max-width: 22em; }
 .pie__logo { width: 64px; height: 64px; padding: 7px; object-fit: contain; border-radius: 50%; background: var(--blanco); margin-bottom: 0.75rem; }
@@ -363,8 +386,6 @@ mark.pendiente {
 .pie__legal a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 860px) {
-  .pie__fotos { grid-template-columns: repeat(5, 9rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
-  .pie__fotos li { scroll-snap-align: start; }
   .pie__columnas { grid-template-columns: 1fr 1fr; }
   .pie__marca { grid-column: 1 / -1; }
 }
@@ -486,8 +507,8 @@ main.legal { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(3rem, 7v
 /* Gambia es el país que sigue al río: los bloques de color no se cortan en
    línea recta, se encuentran como una orilla. Tres trazos distintos para que
    no se note el patrón; la forma es una máscara y el color, el del bloque. */
-.obra, .nosotros, .colaborar, .pie { position: relative; }
-.obra::before, .obra::after, .nosotros::before, .colaborar::before, .pie::before {
+.obra, .nosotros, .colaborar, .redes, .pie { position: relative; }
+.obra::before, .obra::after, .nosotros::before, .colaborar::before, .redes::before, .pie::before {
   content: ""; position: absolute; left: 0; right: 0;
   height: clamp(14px, 2.6vw, 34px);
   background: inherit;
@@ -495,7 +516,7 @@ main.legal { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(3rem, 7v
           mask: var(--orilla) center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.obra::before, .nosotros::before, .colaborar::before, .pie::before { bottom: calc(100% - 1px); }
+.obra::before, .nosotros::before, .colaborar::before, .redes::before, .pie::before { bottom: calc(100% - 1px); }
 .obra::after { top: calc(100% - 1px); transform: scaleY(-1); }
 
 .obra::before {
@@ -504,7 +525,7 @@ main.legal { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(3rem, 7v
 .obra::after, .colaborar::before {
   --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V16C160 30 300 6 470 20S760 34 900 18S1110 6 1200 22V40Z'/%3E%3C/svg%3E");
 }
-.nosotros::before, .pie::before {
+.nosotros::before, .redes::before, .pie::before {
   --orilla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C90 14 210 12 330 24S560 36 700 22S980 6 1200 20V40Z'/%3E%3C/svg%3E");
 }
 
